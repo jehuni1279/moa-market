@@ -149,7 +149,7 @@ app.post("/api/products", requireAuth, (req,res) => {
   if (typeof name !== "string" || name.trim().length < 2 || name.trim().length > 60) return res.status(400).json({error:"상품명은 2~60자로 입력하세요."});
   if (!Number.isInteger(Number(price)) || Number(price) < 0 || Number(price) > 100000000) return res.status(400).json({error:"가격을 확인하세요."});
   if (!allowed.includes(category)) return res.status(400).json({error:"카테고리를 선택하세요."});
-  if (imageData && (typeof imageData !== "string" || !/^data:image\\/(jpeg|png|webp);base64,/.test(imageData) || imageData.length > 5_500_000)) return res.status(400).json({error:"사진은 JPG, PNG, WEBP 형식으로 4MB 이하만 등록할 수 있습니다."});
+  if (imageData && (typeof imageData !== "string" || !/^data:image\/(jpeg|png|webp);base64,/.test(imageData) || imageData.length > 5_500_000)) return res.status(400).json({error:"사진은 JPG, PNG, WEBP 형식으로 4MB 이하만 등록할 수 있습니다."});
   const result = db.prepare("INSERT INTO products (name,price,category,description,emoji,location,image_data,seller_id) VALUES (?,?,?,?,?,?,?,?)")
     .run(name.trim(),Number(price),category,String(description||"").slice(0,1000),String(emoji||"📦").slice(0,8),String(location||"지역 미설정").slice(0,50),imageData||null,req.session.user.id);
   res.status(201).json({product:db.prepare("SELECT * FROM products WHERE id=?").get(result.lastInsertRowid)});
