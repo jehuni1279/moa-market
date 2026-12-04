@@ -189,6 +189,25 @@ body{background:var(--bg);color:var(--ink)}
 /* Karrot-inspired marketplace usability pass */
 .feed-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 12px}.feed-label{font-size:13px;font-weight:750;color:#77768b}.feed-tools select{appearance:none;border:1px solid #e7e6ef;border-radius:10px;background:#fff;padding:9px 30px 9px 12px;color:#56566b;font-size:12px;font-weight:650;outline:none;background-image:linear-gradient(45deg,transparent 50%,#777 50%),linear-gradient(135deg,#777 50%,transparent 50%);background-position:calc(100% - 14px) 14px,calc(100% - 10px) 14px;background-size:4px 4px,4px 4px;background-repeat:no-repeat}.townbar{cursor:default}.townbar span:first-child{font-weight:700}.townbar button{font-size:13px}.sectionhead{align-items:center}.sectionhead p{font-size:12px}.chip{font-weight:650}.product{cursor:pointer}.pname{line-height:1.4}.meta{align-items:center}.bottom-nav button{min-height:43px}
 @media(max-width:650px){.feed-tools{margin-top:8px}.feed-label{font-size:12px}.feed-tools select{padding-top:8px;padding-bottom:8px}.townbar{font-size:12px}.hero{min-height:205px}.hero-art{font-size:50px}.sectionhead{margin-top:23px}}
+
+/* MOA CASINO free arcade */
+.casino-shell{background:radial-gradient(circle at 80% 0%,#3d356c 0,#19172d 48%,#111322 100%);color:#fff;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 16px 40px #17132b20}
+.casino-tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}
+.casino-tab{white-space:nowrap;border:1px solid #ffffff30;background:#ffffff12;color:#eee;border-radius:999px;padding:10px 15px;font-weight:750}
+.casino-tab.active{background:#c5baff;color:#211b43;border-color:#c5baff}
+.casino-panel{background:#fff;color:#24243a;border-radius:18px;padding:18px;margin-top:12px;border:1px solid #eeedf5}
+.play-card{display:inline-flex;flex-direction:column;justify-content:space-between;width:68px;height:96px;border:1px solid #ddd;border-radius:10px;background:linear-gradient(145deg,#fff,#f5f5fb);padding:8px;margin:4px;font-size:19px;font-weight:850;box-shadow:0 4px 12px #17132b12}
+.play-card.red{color:#d83c58}.play-card.black{color:#25283b}
+.play-card .card-bottom{align-self:flex-end;transform:rotate(180deg)}
+.card-row{display:flex;flex-wrap:wrap;justify-content:center;min-height:110px;align-items:center}
+.game-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.game-note{font-size:12px;color:#77788a;line-height:1.6;margin-top:12px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:440px;margin:14px auto}
+.memory-card{height:76px;border:0;border-radius:12px;background:linear-gradient(145deg,#272449,#6257e8);color:white;font-size:26px;font-weight:850}
+.memory-card.revealed,.memory-card.matched{background:#f0efff;color:#292449;border:1px solid #d9d5ff}
+.memory-card.matched{opacity:.6}
+@media(max-width:480px){.casino-shell{padding:15px}.play-card{width:58px;height:84px;font-size:17px}.memory-card{height:66px}}
+
 </style></head><body>
 <header class="wrap nav"><div class="brand">moa<span>.</span></div><nav class="navlinks"><a href="#home">동네상품</a><a href="#products">중고거래</a><a href="#favorites" id="favNav">관심목록</a><a href="#" id="messagesNav">채팅</a><a href="#bettingSection" id="betNav">MOA BET</a><a href="#casinoSection" id="casinoNav">MOA CASINO</a></nav><div class="navright"><span id="userLabel" class="userlabel"></span><button id="loginBtn" class="btn">로그인</button><button id="logoutBtn" class="btn ghost hidden">로그아웃</button><button id="chatBtn" class="btn ghost">채팅</button><button id="sellBtn" class="btn ghost">+ 글쓰기</button></div></header>
 <main class="wrap" id="home"><section class="hero"><div><div class="eyebrow">A BETTER WAY TO REUSE · MOA BET</div><h1>가까운 취향,<br>새로운 발견.</h1><p>내 주변의 좋은 물건을 발견하고<br>필요한 사람에게 자연스럽게 이어주세요.</p><div class="searchbar"><input id="searchInput" placeholder="어떤 물건을 찾으세요?"><button class="btn" id="searchBtn">검색</button></div></div><div class="hero-art">✳</div></section>
@@ -210,6 +229,40 @@ body{background:var(--bg);color:var(--ink)}
 </section>
 <section id="casinoSection" class="hidden" style="margin-top:28px">
  <div class="sectionhead"><div><h2>MOA CASINO</h2><p>바카라 카드 규칙을 익히는 무료 연습 모드 · 베팅·포인트·현금 기능 없음</p></div><button class="btn ghost" id="casinoBack">중고거래로</button></div>
+
+ <div class="casino-shell">
+  <div style="font-size:11px;letter-spacing:.13em;color:#c8c3ff;font-weight:850">MOA ARCADE · FREE PLAY</div>
+  <h2 style="font-size:25px;margin:8px 0">오늘은 어떤 게임을 할까요?</h2>
+  <p style="font-size:13px;color:#dedbf3;line-height:1.6;margin:0">모든 게임은 무료 연습용입니다. 베팅, 포인트 차감·지급, 현금 충전 및 환전 기능은 제공하지 않습니다.</p>
+ </div>
+ <div class="casino-tabs" id="casinoTabs">
+  <button class="casino-tab active" data-game="draw">🂠 카드 뽑기</button>
+  <button class="casino-tab" data-game="blackjack">♠ 블랙잭 연습</button>
+  <button class="casino-tab" data-game="memory">🧠 카드 짝맞추기</button>
+  <button class="casino-tab" data-game="baccarat">♦ 바카라 연습</button>
+ </div>
+ <div class="casino-panel" id="drawGame">
+  <h3 style="margin:0 0 6px">카드 뽑기</h3><p style="font-size:13px;color:#777;margin:0">한 장 또는 다섯 장을 뽑아 카드의 무늬와 숫자를 확인해 보세요.</p>
+  <div class="card-row" id="drawCards"><div style="font-size:48px;color:#aaa">🂠</div></div>
+  <div class="game-actions"><button class="btn" id="drawOne">한 장 뽑기</button><button class="btn ghost" id="drawFive">다섯 장 뽑기</button></div>
+  <div class="game-note" id="drawNote" aria-live="polite">카드를 뽑아 보세요.</div>
+ </div>
+ <div class="casino-panel hidden" id="blackjackGame">
+  <h3 style="margin:0 0 6px">블랙잭 연습</h3><p style="font-size:13px;color:#777;margin:0">21을 넘지 않도록 카드를 더 받는 규칙 연습입니다. 점수나 보상은 없습니다.</p>
+  <div style="margin-top:15px;font-weight:800">나의 카드 · <span id="bjPlayerScore">—</span></div><div class="card-row" id="bjPlayerCards"><span style="color:#aaa">카드를 시작해 주세요.</span></div>
+  <div style="margin-top:8px;font-weight:800">딜러 카드 · <span id="bjDealerScore">—</span></div><div class="card-row" id="bjDealerCards"><span style="color:#aaa">—</span></div>
+  <div id="bjResult" style="text-align:center;font-weight:850;margin:10px 0" aria-live="polite">새 게임을 눌러 시작하세요.</div>
+  <div class="game-actions"><button class="btn" id="bjStart">새 게임</button><button class="btn ghost" id="bjHit" disabled>카드 더 받기</button><button class="btn ghost" id="bjStand" disabled>그만 받기</button></div>
+  <div class="game-note">A는 1 또는 11, J/Q/K는 10으로 계산합니다. 연습용 간단 규칙입니다.</div>
+ </div>
+ <div class="casino-panel hidden" id="memoryGame">
+  <h3 style="margin:0 0 6px">카드 짝맞추기</h3><p style="font-size:13px;color:#777;margin:0">같은 그림 두 장을 찾아 모두 뒤집어 보세요.</p>
+  <div style="text-align:center;font-size:13px;margin-top:12px">맞힌 짝: <b id="memoryCount">0 / 6</b></div>
+  <div class="memory-grid" id="memoryGrid"></div>
+  <div class="game-actions"><button class="btn" id="memoryRestart">다시 섞기</button></div>
+  <div class="game-note" id="memoryNote" aria-live="polite">카드를 눌러 시작하세요.</div>
+ </div>
+ <div class="casino-panel hidden" id="baccaratGame">
  <div style="background:linear-gradient(120deg,#161a32,#37305f);color:white;border-radius:20px;padding:22px;margin:14px 0"><div style="font-size:11px;letter-spacing:.12em;color:#c8c3ff;font-weight:800">CARD GAME PRACTICE</div><h2 style="font-size:26px;margin:8px 0">바카라 연습</h2><p style="color:#e0def0;font-size:13px;line-height:1.6;margin:0">카드 합계의 일의 자리 숫자가 9에 가까운 쪽이 승리합니다. 돈이나 포인트를 걸지 않고 카드 진행만 체험해요.</p></div>
  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
   <div style="background:#fff;border:1px solid #ecebf5;border-radius:16px;padding:16px;text-align:center"><div style="font-weight:800">PLAYER</div><div id="bacPlayerCards" style="font-size:30px;min-height:58px;margin:15px 0">🂠 🂠</div><div id="bacPlayerScore" style="font-size:25px;font-weight:900">—</div></div>
@@ -219,6 +272,7 @@ body{background:var(--bg);color:var(--ink)}
  <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn" id="bacDeal">새 라운드</button><button class="btn ghost" id="bacExplain">점수 규칙</button></div>
  <div id="bacRules" class="hidden" style="background:#fff;border:1px solid #ecebf5;border-radius:14px;padding:15px;margin-top:14px;font-size:13px;line-height:1.8;color:#555">A는 1점, 2~9는 숫자 그대로, 10/J/Q/K는 0점입니다. 두 장 합계의 일의 자리만 점수로 사용합니다. 플레이어는 0~5점이면 추가 카드를 받습니다. 뱅커는 플레이어의 세 번째 카드와 자신의 점수에 따른 규칙으로 추가 카드를 받습니다. 학습용 간략 안내입니다.</div>
  <div style="font-size:11px;color:#888;text-align:center;margin-top:15px">연습용 무작위 카드 시뮬레이션 · 실제 카지노와 무관</div>
+ </div>
 </section>
 <footer class="footer"><span>© 2026 moa. 가까운 곳에서 시작되는 새로운 순환.</span><span>직거래 전 상품 상태와 거래 장소를 확인하세요.</span></footer></main>
 <nav class="bottom-nav" aria-label="주요 메뉴">
@@ -270,6 +324,28 @@ function closeCasino(){$("casinoSection").classList.add("hidden");$("products").
 function baccaratDeck(){const suits=["♠","♥","♦","♣"],ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"],d=[];for(const s of suits)for(const r of ranks)d.push({s,r,v:r==="A"?1:["10","J","Q","K"].includes(r)?0:Number(r)});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]];}return d;}
 const baccaratScore=a=>a.reduce((n,c)=>n+c.v,0)%10;
 function baccaratRound(){const d=baccaratDeck(),p=[d.pop(),d.pop()],b=[d.pop(),d.pop()];let ps=baccaratScore(p),bs=baccaratScore(b);if(ps<8&&bs<8){let third=null;if(ps<=5){p.push(d.pop());third=p[p.length-1];ps=baccaratScore(p);}let draw=!third?bs<=5:bs<=2||(bs===3&&third.v!==8)||(bs===4&&third.v>=2&&third.v<=7)||(bs===5&&third.v>=4&&third.v<=7)||(bs===6&&(third.v===6||third.v===7));if(draw)b.push(d.pop());bs=baccaratScore(b);}const fmt=a=>a.map(c=>c.s+c.r).join("　");$("bacPlayerCards").textContent=fmt(p);$("bacBankerCards").textContent=fmt(b);$("bacPlayerScore").textContent=ps;$("bacBankerScore").textContent=bs;$("bacResult").textContent=ps===bs?"무승부":ps>bs?"플레이어 승리":"뱅커 승리";}
+
+function standardDeck(){const suits=["♠","♥","♦","♣"],ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"],d=[];for(const suit of suits)for(const rank of ranks)d.push({suit,rank});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]];}return d;}
+function cardHTML(c){const red=c.suit==="♥"||c.suit==="♦";return '<div class="play-card '+(red?"red":"black")+'"><span>'+c.rank+c.suit+'</span><span class="card-bottom">'+c.rank+c.suit+'</span></div>';}
+function showCasinoGame(name){["draw","blackjack","memory","baccarat"].forEach(g=>$(g+"Game").classList.toggle("hidden",g!==name));document.querySelectorAll(".casino-tab").forEach(b=>b.classList.toggle("active",b.dataset.game===name));}
+$("casinoTabs").onclick=e=>{const b=e.target.closest("[data-game]");if(b)showCasinoGame(b.dataset.game);};
+function drawCards(n){const d=standardDeck(),cards=Array.from({length:n},()=>d.pop());$("drawCards").innerHTML=cards.map(c=>cardHTML(c)).join("");$("drawNote").textContent=n+"장을 뽑았습니다. 카드는 무작위로 선택됐어요.";}
+$("drawOne").onclick=()=>drawCards(1);$("drawFive").onclick=()=>drawCards(5);
+let bjDeck=[],bjPlayer=[],bjDealer=[],bjOver=true;
+function bjValue(hand){let total=0,aces=0;hand.forEach(c=>{if(c.rank==="A"){total+=11;aces++;}else total+=["J","Q","K"].includes(c.rank)?10:Number(c.rank);});while(total>21&&aces){total-=10;aces--;}return total;}
+function bjRender(revealDealer=false){$("bjPlayerCards").innerHTML=bjPlayer.map(cardHTML).join("");$("bjDealerCards").innerHTML=bjDealer.map((c,i)=>i===1&&!revealDealer?'<div class="play-card black"><span>?</span><span class="card-bottom">?</span></div>':cardHTML(c)).join("");$("bjPlayerScore").textContent=bjValue(bjPlayer);$("bjDealerScore").textContent=revealDealer?bjValue(bjDealer):"숨김";$("bjHit").disabled=bjOver;$("bjStand").disabled=bjOver;}
+function bjFinish(msg){bjOver=true;bjRender(true);$("bjResult").textContent=msg;}
+$("bjStart").onclick=()=>{bjDeck=standardDeck();bjPlayer=[bjDeck.pop(),bjDeck.pop()];bjDealer=[bjDeck.pop(),bjDeck.pop()];bjOver=false;bjRender(false);$("bjResult").textContent="카드를 더 받거나 그만 받을 수 있어요.";if(bjValue(bjPlayer)===21)bjStandRound();};
+$("bjHit").onclick=()=>{if(bjOver)return;bjPlayer.push(bjDeck.pop());if(bjValue(bjPlayer)>21)bjFinish("21을 넘었어요. 다음 게임에서 다시 도전해 보세요.");else if(bjValue(bjPlayer)===21)bjStandRound();else bjRender(false);};
+function bjStandRound(){if(bjOver)return;while(bjValue(bjDealer)<17)bjDealer.push(bjDeck.pop());const p=bjValue(bjPlayer),d=bjValue(bjDealer);bjFinish(p>d?"내 점수가 더 높아요!":p<d?"딜러 점수가 더 높아요.":"비겼어요!");}
+$("bjStand").onclick=bjStandRound;
+let memoryDeck=[],memoryOpen=[],memoryMatched=0,memoryLock=false;
+function memoryStart(){const faces=["♠","♥","♦","♣","★","◆"],arr=[...faces,...faces].sort(()=>Math.random()-.5);memoryDeck=arr.map((face,i)=>({face,i}));memoryOpen=[];memoryMatched=0;memoryLock=false;$("memoryCount").textContent="0 / 6";$("memoryNote").textContent="카드를 눌러 같은 그림을 찾아보세요.";memoryRender();}
+function memoryRender(){$("memoryGrid").innerHTML=memoryDeck.map(c=>'<button class="memory-card '+(c.matched?"matched":memoryOpen.includes(c.i)?"revealed":"")+'" data-card="'+c.i+'" '+(c.matched?"disabled":"")+'>'+(c.matched||memoryOpen.includes(c.i)?c.face:"?")+'</button>').join("");}
+$("memoryGrid").onclick=e=>{const b=e.target.closest("[data-card]");if(!b||memoryLock)return;const i=Number(b.dataset.card);if(memoryDeck[i].matched||memoryOpen.includes(i))return;memoryOpen.push(i);memoryRender();if(memoryOpen.length===2){const [a,z]=memoryOpen;if(memoryDeck[a].face===memoryDeck[z].face){memoryDeck[a].matched=memoryDeck[z].matched=true;memoryMatched++;memoryOpen=[];$("memoryCount").textContent=memoryMatched+" / 6";memoryRender();if(memoryMatched===6)$("memoryNote").textContent="모든 짝을 찾았어요! 잘했어요.";}else{memoryLock=true;setTimeout(()=>{memoryOpen=[];memoryLock=false;memoryRender();},700);}}};
+$("memoryRestart").onclick=memoryStart;
+memoryStart();
+
 $("casinoNav").onclick=e=>{e.preventDefault();showCasino()};$("bottomCasino").onclick=showCasino;$("casinoBack").onclick=closeCasino;$("bacDeal").onclick=baccaratRound;$("bacExplain").onclick=()=>$("bacRules").classList.toggle("hidden");
 $("backMarket").onclick=()=>{showMarketplace();$("products").scrollIntoView({behavior:"smooth"})};
 
