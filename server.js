@@ -51,6 +51,24 @@ CREATE TABLE IF NOT EXISTS products (
 const userColumns = db.prepare("PRAGMA table_info(users)").all().map(c => c.name);
 if (!userColumns.includes("username")) db.exec("ALTER TABLE users ADD COLUMN username TEXT");
 db.exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username ON users(username) WHERE username IS NOT NULL");
+
+CREATE TABLE IF NOT EXISTS dm_conversations (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_a INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  user_b INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE(user_a,user_b),
+  CHECK(user_a < user_b)
+);
+CREATE TABLE IF NOT EXISTS dm_messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  conversation_id INTEGER NOT NULL REFERENCES dm_conversations(id) ON DELETE CASCADE,
+  sender_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  body TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_dm_messages ON dm_messages(conversation_id,id);
+
 const productColumns = db.prepare("PRAGMA table_info(products)").all().map(c => c.name);
 if (!productColumns.includes("image_data")) db.exec("ALTER TABLE products ADD COLUMN image_data TEXT");
 db.exec(`
@@ -417,6 +435,55 @@ app.post("/api/conversations/:id/messages", requireAuth, (req,res) => {
   if(!body||body.length>2000) return res.status(400).json({error:"메시지는 1~2,000자로 입력하세요."});
   const result=db.prepare("INSERT INTO messages(conversation_id,sender_id,body) VALUES (?,?,?)").run(id,req.session.user.id,body);
   res.status(201).json({message:db.prepare("SELECT id,body,created_at,sender_id FROM messages WHERE id=?").get(result.lastInsertRowid)});
+});
+
+
+app.get("/api/dm/users", requireAuth, (req,res) => {
+  const q=String(req.query.q||"").trim().toLowerCase();
+  if(q.length<2) return res.json({users:[]});
+  const users=db.prepare("SELECT id,username,nickname FROM users WHERE id<>? AND (username LIKE ? OR nickname LIKE ?) ORDER BY nickname LIMIT 20")
+    .all(req.session.user.id, "%"+q+"%", "%"+q+"%");
+  res.json({users});
+});
+app.get("/api/dm/conversations", requireAuth, (req,res) => {
+  const me=req.session.user.id;
+  const rows=db.prepare(`SELECT c.id,
+    CASE WHEN c.user_a=? THEN ub.id ELSE ua.id END AS other_id,
+    CASE WHEN c.user_a=? THEN ub.username ELSE ua.username END AS other_username,
+    CASE WHEN c.user_a=? THEN ub.nickname ELSE ua.nickname END AS other_nickname,
+    (SELECT body FROM dm_messages m WHERE m.conversation_id=c.id ORDER BY m.id DESC LIMIT 1) AS last_message,
+    (SELECT created_at FROM dm_messages m WHERE m.conversation_id=c.id ORDER BY m.id DESC LIMIT 1) AS last_at
+    FROM dm_conversations c JOIN users ua ON ua.id=c.user_a JOIN users ub ON ub.id=c.user_b
+    WHERE c.user_a=? OR c.user_b=?
+    ORDER BY COALESCE((SELECT id FROM dm_messages m2 WHERE m2.conversation_id=c.id ORDER BY m2.id DESC LIMIT 1),c.id) DESC`)
+    .all(me,me,me,me,me);
+  res.json({conversations:rows});
+});
+app.post("/api/dm/conversations", requireAuth, (req,res) => {
+  const username=String((req.body||{}).username||"").trim().toLowerCase();
+  const other=db.prepare("SELECT id FROM users WHERE username=?").get(username);
+  if(!other) return res.status(404).json({error:"해당 아이디의 사용자를 찾을 수 없습니다."});
+  if(other.id===req.session.user.id) return res.status(400).json({error:"자기 자신과는 대화할 수 없습니다."});
+  const a=Math.min(other.id,req.session.user.id), b=Math.max(other.id,req.session.user.id);
+  db.prepare("INSERT OR IGNORE INTO dm_conversations(user_a,user_b) VALUES (?,?)").run(a,b);
+  const row=db.prepare("SELECT id FROM dm_conversations WHERE user_a=? AND user_b=?").get(a,b);
+  res.status(201).json({conversationId:row.id});
+});
+app.get("/api/dm/conversations/:id/messages", requireAuth, (req,res) => {
+  const id=Number(req.params.id), me=req.session.user.id;
+  const c=db.prepare("SELECT id FROM dm_conversations WHERE id=? AND (user_a=? OR user_b=?)").get(id,me,me);
+  if(!c) return res.status(404).json({error:"대화방을 찾을 수 없습니다."});
+  const messages=db.prepare("SELECT m.id,m.body,m.created_at,m.sender_id,u.nickname AS sender FROM dm_messages m JOIN users u ON u.id=m.sender_id WHERE m.conversation_id=? ORDER BY m.id DESC LIMIT 300").all(id).reverse();
+  res.json({messages});
+});
+app.post("/api/dm/conversations/:id/messages", requireAuth, (req,res) => {
+  const id=Number(req.params.id), me=req.session.user.id;
+  const c=db.prepare("SELECT id FROM dm_conversations WHERE id=? AND (user_a=? OR user_b=?)").get(id,me,me);
+  if(!c) return res.status(404).json({error:"대화방을 찾을 수 없습니다."});
+  const body=String((req.body||{}).body||"").trim();
+  if(!body||body.length>2000) return res.status(400).json({error:"메시지는 1~2,000자로 입력하세요."});
+  const result=db.prepare("INSERT INTO dm_messages(conversation_id,sender_id,body) VALUES (?,?,?)").run(id,me,body);
+  res.status(201).json({message:db.prepare("SELECT id,body,created_at,sender_id FROM dm_messages WHERE id=?").get(result.lastInsertRowid)});
 });
 
 app.get("*", (req,res) => res.sendFile(path.join(__dirname,"public","index.html")));
