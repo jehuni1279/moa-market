@@ -212,7 +212,7 @@ app.get("/api/conversations", requireAuth, (req,res) => {
     (SELECT created_at FROM messages m WHERE m.conversation_id=c.id ORDER BY m.id DESC LIMIT 1) AS last_at
     FROM conversations c JOIN products p ON p.id=c.product_id
     JOIN users bu ON bu.id=c.buyer_id JOIN users su ON su.id=c.seller_id
-    WHERE c.buyer_id=? OR c.seller_id=? ORDER BY COALESCE(last_at,c.created_at) DESC`).all(req.session.user.id,req.session.user.id,req.session.user.id);
+    WHERE c.buyer_id=? OR c.seller_id=? ORDER BY COALESCE((SELECT created_at FROM messages m2 WHERE m2.conversation_id=c.id ORDER BY m2.id DESC LIMIT 1),c.created_at) DESC`).all(req.session.user.id,req.session.user.id,req.session.user.id);
   res.json({conversations:rows});
 });
 app.post("/api/conversations", requireAuth, (req,res) => {
