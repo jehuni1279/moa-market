@@ -168,7 +168,7 @@ app.post("/api/passkeys/register/verify", requireAuth, (req,res) => {
     if(auth.length<37||!auth.subarray(0,32).equals(rpHash)||(auth[32]&0x05)!==0x05) return res.status(400).json({error:"기기 생체인증 확인에 실패했습니다."});
     const der=fromB64url(publicKey);
     const key=crypto.createPublicKey({key:der,format:"der",type:"spki"});
-    if(!["id-ecPublicKey","rsaEncryption"].includes(key.asymmetricKeyType)) return res.status(400).json({error:"지원하지 않는 인증 키입니다."});
+    if(!["ec","rsa"].includes(key.asymmetricKeyType)) return res.status(400).json({error:"지원하지 않는 인증 키입니다."});
     const count=auth.readUInt32BE(33);
     db.prepare("INSERT INTO private_passkeys(user_id,credential_id,public_key,sign_count) VALUES (?,?,?,?)").run(req.session.user.id,credentialId,der.toString("base64"),count);
     delete req.session.passkeyChallenge;
