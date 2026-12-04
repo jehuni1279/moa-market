@@ -1,0 +1,22 @@
+{
+  "name": "moa-market",
+  "version": "1.0.0",
+  "private": true,
+  "description": "동네 기반 중고거래 커뮤니티 모아마켓",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-sqlite3": "^0.9.15",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "better-sqlite3": "^11.7.0"
+  }
+}
