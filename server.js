@@ -77,22 +77,6 @@ if (!cleared) {
     db.prepare("INSERT INTO schema_migrations(name) VALUES ('clear_old_listings_v1')").run();
   })();
 }
-const count = db.prepare("SELECT COUNT(*) AS n FROM products").get().n;
-if (count === 0) {
-  const insert = db.prepare("INSERT INTO products (name,price,category,description,emoji,location) VALUES (?,?,?,?,?,?)");
-  const demo = [
-    ["무선 헤드폰",85000,"디지털","깨끗하게 사용한 무선 헤드폰입니다.","🎧","서울 마포구"],
-    ["미니멀 데일리 백",32000,"패션","데일리로 들기 좋은 가방입니다.","👜","서울 성동구"],
-    ["감성 테이블 램프",24000,"라이프","작은 공간에 잘 어울리는 조명입니다.","💡","서울 영등포구"],
-    ["필름 카메라",68000,"취미","작동 확인한 필름 카메라입니다.","📷","서울 용산구"],
-    ["태블릿 키보드",45000,"디지털","사용감 적은 키보드입니다.","⌨️","서울 강남구"],
-    ["캔버스 스니커즈",29000,"패션","상태 좋은 스니커즈입니다.","👟","서울 광진구"],
-    ["세라믹 머그 세트",18000,"라이프","머그컵 2개 세트입니다.","☕","서울 종로구"],
-    ["블루투스 스피커",39000,"디지털","휴대하기 좋은 스피커입니다.","🔊","서울 서초구"]
-  ];
-  const tx = db.transaction(rows => rows.forEach(row => insert.run(...row)));
-  tx(demo);
-}
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "7mb" }));
 app.use(session({
@@ -218,7 +202,7 @@ app.get("/api/location/reverse", async (req,res) => {
     const neighborhood=a.neighbourhood||a.suburb||a.quarter||a.city_district||a.town||a.city||a.county;
     if(!neighborhood) return res.status(404).json({error:"현재 위치의 동네 이름을 찾지 못했습니다. 직접 입력해 주세요."});
     res.json({neighborhood:[a.city||a.town||a.province,a.city_district,a.suburb||a.neighbourhood].filter(Boolean).filter((v,i,x)=>x.indexOf(v)===i).slice(-2).join(" ")||neighborhood});
-  } catch(e) { res.status(503).json({error:"위치 주소 변환이 잠시 unavailable합니다. 동네를 직접 입력해 주세요."}); }
+  } catch(e) { res.status(503).json({error:"위치 주소 변환이 잠시 원활하지 않습니다. 동네를 직접 입력해 주세요."}); }
 });
 
 app.get("/api/conversations", requireAuth, (req,res) => {
