@@ -7,6 +7,8 @@ const helmet = require("helmet");
 const path = require("path");
 
 const app = express();
+// Render 프록시 뒤에서도 HTTPS 세션 쿠키가 정상 설정되도록 합니다.
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3000;
 const SESSION_SECRET = process.env.SESSION_SECRET;
 if (!SESSION_SECRET && process.env.NODE_ENV === "production") {
