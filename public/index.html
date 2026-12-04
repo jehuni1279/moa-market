@@ -1,374 +1,55 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f6"><title>모아마켓 — 우리 동네 중고거래</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f6fb"><title>모아금고 — 나만의 금융 보관함</title>
 <style>
-:root{--bg:#f7f8f6;--ink:#242622;--muted:#858980;--line:#e8eae5;--green:#2c9b62;--green2:#eaf5ee;--shadow:0 10px 30px #1724180a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;letter-spacing:-.025em}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 24px}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:23px;font-weight:850;letter-spacing:-.07em}.brand span{color:var(--green)}.navlinks{display:flex;gap:22px;color:#5d6259;font-size:14px}.navlinks a{color:inherit;text-decoration:none}.navright{display:flex;align-items:center;gap:8px}.btn{border:0;border-radius:12px;padding:10px 15px;background:var(--green);color:white;font-weight:700;font-size:14px}.btn:hover{background:#238450}.btn.ghost{background:#edf0eb;color:#3d433b}.btn.ghost:hover{background:#e2e7df}.userlabel{font-size:13px;color:#596057}.hero{margin:18px 0 30px;padding:38px 42px;border-radius:25px;background:linear-gradient(115deg,#eff8f0,#e6f2e7 62%,#dcefe1);display:flex;justify-content:space-between;align-items:center;min-height:225px}.eyebrow{font-size:13px;color:#27834f;font-weight:800}.hero h1{font-size:clamp(30px,4vw,45px);line-height:1.16;letter-spacing:-.065em;margin:10px 0}.hero p{color:#626c60;margin:0 0 19px}.hero-art{font-size:100px;margin-right:30px}.searchbar{display:flex;gap:8px;max-width:520px}.searchbar input{flex:1;min-width:0;border:1px solid #dce5dc;border-radius:12px;padding:12px 15px;background:white;outline:none}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:30px 0 16px}.sectionhead h2{font-size:23px;margin:0;letter-spacing:-.05em}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:13px}.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:5px;margin-bottom:14px}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:999px;padding:8px 14px;color:#555;font-size:13px}.chip.active{background:#242622;color:white;border-color:#242622}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{background:white;border:1px solid #eff0ec;border-radius:17px;overflow:hidden;box-shadow:var(--shadow)}.photo{height:175px;display:grid;place-items:center;font-size:72px;background:linear-gradient(145deg,#f1f2ee,#e6e9e2);position:relative}.product:nth-child(3n+2) .photo{background:linear-gradient(145deg,#f6f0e8,#eee4d7)}.product:nth-child(3n) .photo{background:linear-gradient(145deg,#edf4ef,#dcebe1)}.photo img{width:100%;height:100%;object-fit:cover}.heart{position:absolute;right:10px;top:10px;border:0;background:#ffffffdf;border-radius:50%;width:34px;height:34px;font-size:18px;color:#666}.heart.on{color:#e65d64}.pbody{padding:13px}.pname{font-size:15px;font-weight:650;min-height:22px}.price{font-size:17px;font-weight:800;margin-top:7px}.meta{font-size:12px;color:var(--muted);margin-top:7px;display:flex;justify-content:space-between;gap:6px}.empty{grid-column:1/-1;background:white;border-radius:17px;padding:48px;text-align:center;color:var(--muted)}.townbar{display:flex;align-items:center;gap:8px;background:white;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:18px 0 24px;font-size:13px}.townbar strong{color:var(--green)}.townbar button{margin-left:auto;border:0;background:none;color:var(--green);font-weight:700}.footer{margin:48px 0 25px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}.modal{position:fixed;inset:0;background:#1117;display:none;align-items:center;justify-content:center;padding:18px;z-index:9}.modal.show{display:flex}.dialog{width:min(440px,100%);max-height:90vh;overflow:auto;background:white;border-radius:22px;padding:25px;box-shadow:0 25px 80px #0003}.dialog h2{margin:0 0 7px;font-size:24px}.dialog p{color:var(--muted);font-size:13px;margin:0 0 18px}.field{display:block;margin:12px 0}.field span{display:block;font-size:12px;color:#555;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;outline:none;background:white}.field textarea{min-height:76px}.actions{display:flex;gap:8px;margin-top:18px}.actions button{flex:1}.linkbtn{border:0;background:none;color:var(--green);padding:12px 0;font-size:13px}.status{font-size:12px;color:#c04b4b;min-height:18px;margin-top:8px}.chatrow{display:flex;gap:10px;padding:12px;border-bottom:1px solid var(--line);cursor:pointer}.chatrow:hover{background:#f7f9f6}.chatthumb{width:48px;height:48px;object-fit:cover;border-radius:10px;background:#eef1ec}.chatmessages{height:300px;overflow:auto;background:#f7f8f6;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}.bubble{max-width:82%;padding:10px 12px;border-radius:14px;background:white;font-size:14px;align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.mine{align-self:flex-end;background:#e5f4e9}.chatcompose{display:flex;gap:8px;margin-top:10px}.chatcompose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px}.detail-photo{width:100%;height:260px;object-fit:cover;border-radius:14px;background:#f2f0eb;margin:12px 0}.detail-price{font-size:25px;font-weight:850;margin:8px 0}.detail-meta{font-size:13px;color:#888;margin:8px 0 15px}.detail-description{white-space:pre-wrap;line-height:1.65;color:#444;min-height:70px;padding:14px;background:#faf9f6;border-radius:12px}.photo-preview{width:100%;max-height:180px;object-fit:contain;border-radius:12px;background:#f5f6f3;margin-top:8px}.hidden{display:none!important}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.wrap{padding:0 15px}.nav{height:60px}.navlinks{display:none}.hero{padding:28px 22px;min-height:220px}.hero-art{font-size:62px;margin:0;opacity:.55}.hero p{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.photo{height:135px;font-size:57px}.pbody{padding:11px}.sectionhead h2{font-size:20px}.footer{display:block;line-height:1.8}.userlabel{display:none}}
-
-/* MOA visual identity refresh: editorial cream + midnight ink + cobalt */
-:root{--bg:#f5f3ee;--ink:#171b27;--muted:#777b86;--line:#e5e2da;--green:#3157e8;--green2:#e9edff;--shadow:0 12px 34px #17213b0d}
-body{background:var(--bg);color:var(--ink);letter-spacing:-.035em}
-.wrap{max-width:1180px;padding-left:28px;padding-right:28px}
-.nav{height:76px;border-bottom:1px solid #e6e3dc}
-.brand{font-size:26px;font-weight:900;letter-spacing:-.09em;color:#171b27}
-.brand span{color:#3157e8}
-.navlinks{gap:28px;font-weight:650;color:#626775}
-.navlinks a:hover{color:#3157e8}
-.btn{background:#3157e8;border-radius:999px;padding:11px 19px;font-weight:750}
-.btn:hover{background:#2446c8}
-.btn.ghost{background:#e9eaf0;color:#252a38}
-.btn.ghost:hover{background:#dcdeea}
-.hero{position:relative;overflow:hidden;margin:30px 0 22px;padding:46px 50px;border-radius:30px;background:#171b27;color:#fff;min-height:290px}
-.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff20;border-radius:50%;right:8%;top:-95px;box-shadow:0 0 0 38px #ffffff08,0 0 0 78px #ffffff06}
-.hero>div:first-child{position:relative;z-index:1}
-.eyebrow{color:#aebdff;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-.075em;margin:14px 0}
-.hero p{color:#c2c6d1;font-size:15px;margin-bottom:24px}
-.hero-art{font-size:120px;margin-right:7%;filter:grayscale(1);opacity:.95;position:relative;z-index:1}
-.searchbar{max-width:500px}
-.searchbar input{border:1px solid #ffffff30;border-radius:999px;padding:14px 18px;background:#ffffff12;color:#fff}
-.searchbar input::placeholder{color:#b8bdca}
-.searchbar .btn{background:#fff;color:#171b27}
-.townbar{border:0;background:#ebe9e2;border-radius:14px;padding:13px 17px;margin:20px 0 30px}
-.townbar strong{color:#3157e8}
-.townbar button{color:#3157e8}
-.sectionhead{margin:34px 0 18px}
-.sectionhead h2{font-size:26px;letter-spacing:-.065em}
-.sectionhead p{color:#858895}
-.chip{border:1px solid #e2e0da;background:transparent;border-radius:999px;padding:9px 16px;color:#626775}
-.chip.active{background:#171b27;color:#fff;border-color:#171b27}
-.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.product{border:0;border-radius:19px;background:#fff;box-shadow:0 8px 26px #1a22310a;transition:transform .18s ease,box-shadow .18s ease}
-.product:hover{transform:translateY(-4px);box-shadow:0 16px 34px #1a223116}
-.photo{height:190px;background:#eeede8!important}
-.product:nth-child(3n+2) .photo,.product:nth-child(3n) .photo{background:#eeede8!important}
-.photo img{transition:transform .3s ease}
-.product:hover .photo img{transform:scale(1.035)}
-.heart{box-shadow:0 3px 12px #00000012}
-.heart.on{color:#3157e8}
-.pbody{padding:15px}
-.pname{font-size:15px;font-weight:700}
-.price{font-size:18px;letter-spacing:-.045em}
-.meta{color:#9295a0}
-.empty{background:#fff;border:1px dashed #d9d8d2}
-.footer{border-color:#e1dfd8}
-.dialog{border-radius:24px}
-.field input,.field select,.field textarea{border-radius:13px}
-.chatmessages{background:#f1f0ec}
-.bubble.mine{background:#e8edff}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){
- .wrap{padding-left:16px;padding-right:16px}
- .nav{height:62px}
- .hero{margin:18px 0 16px;padding:30px 22px;border-radius:23px;min-height:255px}
- .hero h1{font-size:39px}
- .hero p{max-width:250px;font-size:13px;line-height:1.6}
- .hero-art{font-size:68px;margin:0;opacity:.65}
- .hero:after{right:-170px;top:-40px}
- .searchbar input{padding:12px 14px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
- .photo{height:145px}
- .pbody{padding:12px}
- .sectionhead h2{font-size:22px}
- .townbar{margin:15px 0 24px}
-}
-
-/* Neighborhood marketplace refresh */
-:root{--bg:#faf9f6;--ink:#242424;--muted:#88857f;--line:#eeeae4;--green:#f07835;--green2:#fff0e6;--shadow:0 3px 14px #2820150b}
-body{background:#faf9f6;color:#242424;letter-spacing:-.025em}
-.wrap{max-width:1120px;padding-left:24px;padding-right:24px}
-.nav{height:70px;border-bottom:1px solid #eeeae4;background:#faf9f6}
-.brand{font-size:25px;color:#252525;letter-spacing:-.08em}
-.brand span{color:#f07835}
-.navlinks{color:#555;font-weight:650;gap:25px}
-.navlinks a:hover{color:#e96b27}
-.btn{background:#f07835;border-radius:10px;padding:10px 16px}
-.btn:hover{background:#df6425}
-.btn.ghost{background:#f0eee9;color:#3d3b37}
-.btn.ghost:hover{background:#e8e4dc}
-.hero{margin:24px 0 18px;padding:30px 34px;min-height:205px;border-radius:18px;background:#fff0e6;color:#242424}
-.hero:after{border-color:#f0783522;box-shadow:0 0 0 38px #f0783508,0 0 0 78px #f0783505}
-.eyebrow{color:#df6b2b;letter-spacing:0}
-.hero h1{font-size:clamp(30px,4vw,43px);line-height:1.15;margin:9px 0}
-.hero p{color:#6f655e;font-size:14px;margin-bottom:17px}
-.hero-art{filter:none;color:#f07835;opacity:.9;font-size:100px}
-.searchbar input{background:#fff;color:#242424;border:1px solid #eadfd5;border-radius:10px}
-.searchbar input::placeholder{color:#999}
-.searchbar .btn{background:#f07835;color:white}
-.townbar{background:#fff;border:1px solid #eeeae4;border-radius:12px;margin:16px 0 26px}
-.townbar strong,.townbar button{color:#e96b27}
-.sectionhead{margin:28px 0 15px}
-.sectionhead h2{font-size:23px;letter-spacing:-.05em}
-.chip{background:#fff;border-color:#e9e5de;border-radius:9px;color:#555;padding:8px 13px}
-.chip.active{background:#242424;color:#fff;border-color:#242424}
-.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.product{border:1px solid #efede8;border-radius:13px;box-shadow:none;background:#fff}
-.product:hover{transform:translateY(-2px);box-shadow:0 8px 22px #211a100d}
-.photo{height:185px;background:#f2f0eb!important}
-.product:nth-child(3n+2) .photo,.product:nth-child(3n) .photo{background:#f2f0eb!important}
-.heart{box-shadow:0 2px 8px #00000010}
-.heart.on{color:#f07835}
-.pbody{padding:12px 13px 14px}
-.pname{font-size:14px;font-weight:650;min-height:21px}
-.price{font-size:17px;margin-top:5px}
-.meta{font-size:11px;color:#96918a}
-.empty{border:1px solid #eeeae4;border-radius:14px}
-.footer{border-color:#eeeae4}
-.dialog{border-radius:18px}
-.field input,.field select,.field textarea{border-radius:10px}
-.bubble.mine{background:#fff0e6}
-@media(max-width:650px){
- .wrap{padding-left:15px;padding-right:15px}
- .nav{height:60px}
- .navright{gap:5px}
- .navright .btn{padding:9px 11px;font-size:12px}
- .hero{margin:15px 0 13px;padding:24px 19px;min-height:215px;border-radius:15px}
- .hero h1{font-size:34px}
- .hero-art{font-size:58px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .photo{height:140px}
- .pbody{padding:10px}
- .townbar{padding:11px 12px}
- .sectionhead h2{font-size:20px}
-}
-
-/* MOA 2.0 — signature indigo + lilac neighborhood marketplace */
-:root{--bg:#f7f7fc;--ink:#202238;--muted:#85879a;--line:#e9e9f2;--green:#6257e8;--green2:#efedff;--shadow:0 8px 26px #29245c0c}
-body{background:var(--bg);color:var(--ink)}
-.nav{border-bottom:1px solid #e9e8f2;background:#ffffffd9;backdrop-filter:blur(16px)}
-.brand{font-size:25px;letter-spacing:-.08em;color:#24243c}
-.brand span{color:#7165ee}
-.navlinks a:hover{color:#6257e8}
-.btn{background:#6257e8;border-radius:12px}
-.btn:hover{background:#5146d2}
-.btn.ghost{background:#f0efff;color:#5148c8}
-.btn.ghost:hover{background:#e6e3ff}
-.hero{background:linear-gradient(118deg,#272449 0%,#403b80 60%,#6257e8 100%);color:#fff;border-radius:25px;min-height:255px;padding:38px 42px}
-.hero:after{border-color:#ffffff25;box-shadow:0 0 0 38px #ffffff0a,0 0 0 78px #ffffff08}
-.eyebrow{color:#c8c3ff;letter-spacing:.08em}
-.hero h1{font-size:clamp(34px,4.5vw,50px);line-height:1.12}
-.hero p{color:#e1defc}
-.hero-art{font-size:108px;color:#d9d5ff;filter:none}
-.searchbar input{border-radius:12px;border:1px solid #ffffff40;background:#ffffff;color:#22243a}
-.searchbar .btn{background:#fff;color:#5148c8;border-radius:12px}
-.townbar{background:#fff;border:1px solid #ecebf5;border-radius:15px;box-shadow:0 4px 16px #28245b08}
-.townbar strong,.townbar button{color:#6257e8}
-.sectionhead h2{color:#24243c}
-.chip{border-radius:999px;background:#fff;border-color:#e9e8f2}
-.chip.active{background:#262442;border-color:#262442}
-.product{border:1px solid #eeedf5;border-radius:17px;box-shadow:0 5px 18px #28245b08}
-.product:hover{box-shadow:0 13px 28px #28245b14;transform:translateY(-3px)}
-.photo{background:linear-gradient(145deg,#f0effb,#e9e7f8)!important}
-.product:nth-child(3n+2) .photo,.product:nth-child(3n) .photo{background:linear-gradient(145deg,#f2f0fa,#e9e7f8)!important}
-.heart.on{color:#6257e8}
-.price{color:#29264d}
-.empty{border:1px dashed #dcd9f3;background:#fff;border-radius:17px}
-.dialog{border:1px solid #efedf8;box-shadow:0 24px 70px #24204425}
-.field input:focus,.field select:focus,.field textarea:focus,.searchbar input:focus{border-color:#8d85f2;box-shadow:0 0 0 3px #6257e81a}
-.bubble.mine{background:#eeecff}
-.footer{border-color:#e9e8f2}
-.bottom-nav{display:none}
-@media(max-width:650px){
- body{padding-bottom:78px}
- .wrap{padding-left:15px;padding-right:15px}
- .nav{height:60px}
- .hero{margin:15px 0 13px;padding:25px 20px;min-height:225px;border-radius:20px}
- .hero h1{font-size:35px}
- .hero-art{font-size:61px;opacity:.85}
- .hero:after{right:-175px;top:-45px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
- .photo{height:142px}
- .pbody{padding:11px}
- .bottom-nav{position:fixed;z-index:8;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(7,1fr);gap:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid #e9e8f2}
- .bottom-nav button{border:0;background:transparent;color:#85859a;font-size:10px;font-weight:650;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 0}
- .bottom-nav button .nav-icon{font-size:20px;line-height:1.1}
- .bottom-nav button.active{color:#6257e8}
- .bottom-nav button.sell-tab .nav-icon{background:#6257e8;color:white;width:36px;height:30px;border-radius:11px;display:grid;place-items:center;font-size:20px}
- .footer{margin-bottom:15px}
-}
-
-/* Karrot-inspired marketplace usability pass */
-.feed-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 12px}.feed-label{font-size:13px;font-weight:750;color:#77768b}.feed-tools select{appearance:none;border:1px solid #e7e6ef;border-radius:10px;background:#fff;padding:9px 30px 9px 12px;color:#56566b;font-size:12px;font-weight:650;outline:none;background-image:linear-gradient(45deg,transparent 50%,#777 50%),linear-gradient(135deg,#777 50%,transparent 50%);background-position:calc(100% - 14px) 14px,calc(100% - 10px) 14px;background-size:4px 4px,4px 4px;background-repeat:no-repeat}.townbar{cursor:default}.townbar span:first-child{font-weight:700}.townbar button{font-size:13px}.sectionhead{align-items:center}.sectionhead p{font-size:12px}.chip{font-weight:650}.product{cursor:pointer}.pname{line-height:1.4}.meta{align-items:center}.bottom-nav button{min-height:43px}
-@media(max-width:650px){.feed-tools{margin-top:8px}.feed-label{font-size:12px}.feed-tools select{padding-top:8px;padding-bottom:8px}.townbar{font-size:12px}.hero{min-height:205px}.hero-art{font-size:50px}.sectionhead{margin-top:23px}}
-
-/* MOA CASINO free arcade */
-.casino-shell{background:radial-gradient(circle at 80% 0%,#3d356c 0,#19172d 48%,#111322 100%);color:#fff;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 16px 40px #17132b20}
-.casino-tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}
-.casino-tab{white-space:nowrap;border:1px solid #ffffff30;background:#ffffff12;color:#eee;border-radius:999px;padding:10px 15px;font-weight:750}
-.casino-tab.active{background:#c5baff;color:#211b43;border-color:#c5baff}
-.casino-panel{background:#fff;color:#24243a;border-radius:18px;padding:18px;margin-top:12px;border:1px solid #eeedf5}
-.play-card{display:inline-flex;flex-direction:column;justify-content:space-between;width:68px;height:96px;border:1px solid #ddd;border-radius:10px;background:linear-gradient(145deg,#fff,#f5f5fb);padding:8px;margin:4px;font-size:19px;font-weight:850;box-shadow:0 4px 12px #17132b12}
-.play-card.red{color:#d83c58}.play-card.black{color:#25283b}
-.play-card .card-bottom{align-self:flex-end;transform:rotate(180deg)}
-.card-row{display:flex;flex-wrap:wrap;justify-content:center;min-height:110px;align-items:center}
-.game-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-.game-note{font-size:12px;color:#77788a;line-height:1.6;margin-top:12px}
-.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:440px;margin:14px auto}
-.memory-card{height:76px;border:0;border-radius:12px;background:linear-gradient(145deg,#272449,#6257e8);color:white;font-size:26px;font-weight:850}
-.memory-card.revealed,.memory-card.matched{background:#f0efff;color:#292449;border:1px solid #d9d5ff}
-.memory-card.matched{opacity:.6}
-@media(max-width:480px){.casino-shell{padding:15px}.play-card{width:58px;height:84px;font-size:17px}.memory-card{height:66px}}
-
+:root{--bg:#f5f6fb;--ink:#202238;--muted:#85879a;--line:#e9e9f2;--purple:#6257e8;--pale:#efedff;--shadow:0 8px 26px #29245c0c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;letter-spacing:-.025em}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1000px;margin:auto;padding:0 22px}.top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:25px;font-weight:900;letter-spacing:-.08em}.brand span{color:var(--purple)}.topright{display:flex;align-items:center;gap:10px}.muted{color:var(--muted)}.btn{border:0;border-radius:12px;background:var(--purple);color:#fff;font-weight:750;padding:11px 16px}.btn.secondary{background:#eeedf7;color:#45445e}.btn.light{background:white;color:var(--purple);border:1px solid var(--line)}.btn.danger{background:#fff0f0;color:#c54a55}.hero{margin:26px 0 18px;padding:30px;border-radius:22px;background:linear-gradient(120deg,#29264e,#6257e8);color:white;display:flex;justify-content:space-between;align-items:center;gap:20px}.hero h1{font-size:clamp(28px,5vw,42px);margin:7px 0 9px;letter-spacing:-.06em}.hero p{margin:0;color:#e2dfff;line-height:1.6}.hero .symbol{font-size:76px;opacity:.9}.auth{max-width:430px;margin:70px auto;background:white;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}.auth h2{margin:0 0 7px}.field{display:block;margin:13px 0}.field span{display:block;font-size:12px;font-weight:700;color:#68697c;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#aaa3ff;box-shadow:0 0 0 3px #6257e81a}.auth .btn{width:100%;margin-top:6px}.switch{border:0;background:none;color:var(--purple);font-weight:750;margin-top:14px;width:100%}.status{min-height:20px;font-size:13px;color:#c44b59;margin-top:10px}.security{background:#fff9e9;border:1px solid #f3e7c2;border-radius:13px;padding:13px 15px;color:#78612a;font-size:12px;line-height:1.6;margin:14px 0}.unlock{max-width:490px;margin:65px auto;background:#fff;padding:28px;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow)}.unlock h2{margin:0 0 8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:6px}.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 12px}.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:10px 16px;color:#65667a;font-weight:700;white-space:nowrap}.tab.active{background:#28264a;color:#fff;border-color:#28264a}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 13px}.sectionhead h2{font-size:21px;margin:0}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.item h3{font-size:16px;margin:0 0 7px}.item p{margin:5px 0;color:#77798c;font-size:13px;overflow-wrap:anywhere}.number{font-size:18px;font-weight:850;letter-spacing:.03em;margin:13px 0}.itemactions{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}.itemactions button{border:0;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:750;background:#f0efff;color:#5048c5}.itemactions .delete{background:#fff0f0;color:#bd4b55}.empty{grid-column:1/-1;background:#fff;border:1px dashed #d9d7eb;border-radius:16px;padding:35px;text-align:center;color:var(--muted)}.formpanel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;margin:14px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.formactions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.formactions button{min-width:90px}.rowmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}.pill{background:var(--pale);color:#5149c8;padding:5px 9px;border-radius:999px;font-weight:750}.foot{margin:40px 0 25px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted);line-height:1.7}.hidden{display:none!important}
+@media(max-width:650px){.wrap{padding:0 15px}.top{height:62px}.hero{padding:23px;border-radius:18px;margin-top:17px}.hero .symbol{font-size:48px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:18px}.list{grid-template-columns:1fr}.sectionhead h2{font-size:19px}.auth,.unlock{margin:35px auto;padding:21px}.formgrid{grid-template-columns:1fr}.topright .muted{display:none}}
 </style></head><body>
-<header class="wrap nav"><div class="brand">moa<span>.</span></div><nav class="navlinks"><a href="#home">동네상품</a><a href="#products">중고거래</a><a href="#favorites" id="favNav">관심목록</a><a href="#" id="messagesNav">채팅</a><a href="#bettingSection" id="betNav">MOA BET</a><a href="#casinoSection" id="casinoNav">MOA CASINO</a></nav><div class="navright"><span id="userLabel" class="userlabel"></span><button id="loginBtn" class="btn">로그인</button><button id="logoutBtn" class="btn ghost hidden">로그아웃</button><button id="chatBtn" class="btn ghost">채팅</button><button id="sellBtn" class="btn ghost">+ 글쓰기</button></div></header>
-<main class="wrap" id="home"><section class="hero"><div><div class="eyebrow">A BETTER WAY TO REUSE · MOA BET</div><h1>가까운 취향,<br>새로운 발견.</h1><p>내 주변의 좋은 물건을 발견하고<br>필요한 사람에게 자연스럽게 이어주세요.</p><div class="searchbar"><input id="searchInput" placeholder="어떤 물건을 찾으세요?"><button class="btn" id="searchBtn">검색</button></div></div><div class="hero-art">✳</div></section>
-<div class="townbar"><span>📍 내 동네</span><strong id="townName">동네 미설정</strong><button id="townEdit">동네 설정</button></div>
-<div id="accountInfo" style="margin:14px 0;padding:16px 18px;background:#fff;border:1px solid #ecebf5;border-radius:15px;box-shadow:0 4px 16px #28245b08"><div style="font-size:12px;color:#777;margin-bottom:5px">중고거래 계좌 안내 · 거래 전 예금주를 꼭 확인하세요</div><div style="font-weight:800;font-size:16px">카카오뱅크&nbsp; 7777-****-7275</div><div style="font-size:12px;color:#85879a;margin-top:5px">안전한 거래를 위해 전체 계좌번호와 예금주명은 거래 상대방과 채팅으로 확인하세요.</div></div>
-<section id="products"><div class="sectionhead"><div><h2 id="listTitle">우리 동네 중고거래</h2><p>이웃들이 올린 상품을 구경해 보세요</p></div><button class="btn ghost" id="resetBtn">전체 보기</button></div><div class="feed-tools"><div class="feed-label">동네에서 올라온 상품</div><select id="sortProducts" aria-label="상품 정렬"><option value="new">최신순</option><option value="low">가격 낮은순</option><option value="high">가격 높은순</option></select></div><div class="tabs" id="filters"><button class="chip active" data-category="전체">전체</button><button class="chip" data-category="디지털">디지털</button><button class="chip" data-category="패션">패션</button><button class="chip" data-category="라이프">생활/가구</button><button class="chip" data-category="취미">취미/게임</button></div><div class="grid" id="productGrid"><div class="empty">상품을 불러오는 중…</div></div>
-</section>
-<section id="bettingSection" class="hidden" style="margin-top:28px">
- <div class="sectionhead"><div><h2>MOA BET <span style="font-size:12px;color:#6257e8">VIRTUAL PLAY</span></h2><p>현금 가치가 없는 가상 포인트로 경기 결과를 예측해 보세요.</p></div><button class="btn ghost" id="backMarket">중고거래로</button></div>
- <div style="background:linear-gradient(120deg,#24213f,#5147a8);color:white;padding:20px;border-radius:18px;margin:14px 0">
-  <div style="font-size:12px;color:#d8d3ff">내 가상 포인트</div><div id="betBalance" style="font-size:30px;font-weight:850;margin-top:5px">로그인 후 확인</div>
-  <div style="font-size:12px;color:#e4e1ff;margin-top:8px">가입 시 10,000P 지급 · 현금 충전/환전 불가</div>
- </div>
- <label class="field" style="max-width:240px"><span>참여 포인트 (100~10,000P)</span><input id="betStake" type="number" min="100" max="10000" step="100" value="500"></label>
- <div id="betMatches" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="empty">경기를 불러오는 중…</div></div>
- <div class="sectionhead"><div><h2>내 예측 내역</h2><p>최근 참여한 가상 베팅</p></div></div>
- <div id="betHistory" style="background:white;border:1px solid #eeedf5;border-radius:15px;padding:12px"><div class="empty">내역이 없습니다.</div></div>
- <div class="status" id="betStatus" style="margin:12px 0"></div>
-
-</section>
-<section id="casinoSection" class="hidden" style="margin-top:28px">
- <div class="sectionhead"><div><h2>MOA CASINO</h2><p>바카라 카드 규칙을 익히는 무료 연습 모드 · 베팅·포인트·현금 기능 없음</p></div><button class="btn ghost" id="casinoBack">중고거래로</button></div>
-
- <div class="casino-shell">
-  <div style="font-size:11px;letter-spacing:.13em;color:#c8c3ff;font-weight:850">MOA ARCADE · FREE PLAY</div>
-  <h2 style="font-size:25px;margin:8px 0">오늘은 어떤 게임을 할까요?</h2>
-  <p style="font-size:13px;color:#dedbf3;line-height:1.6;margin:0">모든 게임은 무료 연습용입니다. 베팅, 포인트 차감·지급, 현금 충전 및 환전 기능은 제공하지 않습니다.</p>
- </div>
- <div class="casino-tabs" id="casinoTabs">
-  <button class="casino-tab active" data-game="draw">🂠 카드 뽑기</button>
-  <button class="casino-tab" data-game="blackjack">♠ 블랙잭 연습</button>
-  <button class="casino-tab" data-game="memory">🧠 카드 짝맞추기</button>
-  <button class="casino-tab" data-game="baccarat">♦ 바카라 연습</button>
- </div>
- <div class="casino-panel" id="drawGame">
-  <h3 style="margin:0 0 6px">카드 뽑기</h3><p style="font-size:13px;color:#777;margin:0">한 장 또는 다섯 장을 뽑아 카드의 무늬와 숫자를 확인해 보세요.</p>
-  <div class="card-row" id="drawCards"><div style="font-size:48px;color:#aaa">🂠</div></div>
-  <div class="game-actions"><button class="btn" id="drawOne">한 장 뽑기</button><button class="btn ghost" id="drawFive">다섯 장 뽑기</button></div>
-  <div class="game-note" id="drawNote" aria-live="polite">카드를 뽑아 보세요.</div>
- </div>
- <div class="casino-panel hidden" id="blackjackGame">
-  <h3 style="margin:0 0 6px">블랙잭 연습</h3><p style="font-size:13px;color:#777;margin:0">21을 넘지 않도록 카드를 더 받는 규칙 연습입니다. 점수나 보상은 없습니다.</p>
-  <div style="margin-top:15px;font-weight:800">나의 카드 · <span id="bjPlayerScore">—</span></div><div class="card-row" id="bjPlayerCards"><span style="color:#aaa">카드를 시작해 주세요.</span></div>
-  <div style="margin-top:8px;font-weight:800">딜러 카드 · <span id="bjDealerScore">—</span></div><div class="card-row" id="bjDealerCards"><span style="color:#aaa">—</span></div>
-  <div id="bjResult" style="text-align:center;font-weight:850;margin:10px 0" aria-live="polite">새 게임을 눌러 시작하세요.</div>
-  <div class="game-actions"><button class="btn" id="bjStart">새 게임</button><button class="btn ghost" id="bjHit" disabled>카드 더 받기</button><button class="btn ghost" id="bjStand" disabled>그만 받기</button></div>
-  <div class="game-note">A는 1 또는 11, J/Q/K는 10으로 계산합니다. 연습용 간단 규칙입니다.</div>
- </div>
- <div class="casino-panel hidden" id="memoryGame">
-  <h3 style="margin:0 0 6px">카드 짝맞추기</h3><p style="font-size:13px;color:#777;margin:0">같은 그림 두 장을 찾아 모두 뒤집어 보세요.</p>
-  <div style="text-align:center;font-size:13px;margin-top:12px">맞힌 짝: <b id="memoryCount">0 / 6</b></div>
-  <div class="memory-grid" id="memoryGrid"></div>
-  <div class="game-actions"><button class="btn" id="memoryRestart">다시 섞기</button></div>
-  <div class="game-note" id="memoryNote" aria-live="polite">카드를 눌러 시작하세요.</div>
- </div>
- <div class="casino-panel hidden" id="baccaratGame">
- <div style="background:linear-gradient(120deg,#161a32,#37305f);color:white;border-radius:20px;padding:22px;margin:14px 0"><div style="font-size:11px;letter-spacing:.12em;color:#c8c3ff;font-weight:800">CARD GAME PRACTICE</div><h2 style="font-size:26px;margin:8px 0">바카라 연습</h2><p style="color:#e0def0;font-size:13px;line-height:1.6;margin:0">카드 합계의 일의 자리 숫자가 9에 가까운 쪽이 승리합니다. 돈이나 포인트를 걸지 않고 카드 진행만 체험해요.</p></div>
- <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-  <div style="background:#fff;border:1px solid #ecebf5;border-radius:16px;padding:16px;text-align:center"><div style="font-weight:800">PLAYER</div><div id="bacPlayerCards" style="font-size:30px;min-height:58px;margin:15px 0">🂠 🂠</div><div id="bacPlayerScore" style="font-size:25px;font-weight:900">—</div></div>
-  <div style="background:#fff;border:1px solid #ecebf5;border-radius:16px;padding:16px;text-align:center"><div style="font-weight:800">BANKER</div><div id="bacBankerCards" style="font-size:30px;min-height:58px;margin:15px 0">🂠 🂠</div><div id="bacBankerScore" style="font-size:25px;font-weight:900">—</div></div>
- </div>
- <div id="bacResult" style="text-align:center;padding:18px;font-size:18px;font-weight:850;margin:10px 0">새 라운드를 눌러 카드를 나눠 보세요.</div>
- <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn" id="bacDeal">새 라운드</button><button class="btn ghost" id="bacExplain">점수 규칙</button></div>
- <div id="bacRules" class="hidden" style="background:#fff;border:1px solid #ecebf5;border-radius:14px;padding:15px;margin-top:14px;font-size:13px;line-height:1.8;color:#555">A는 1점, 2~9는 숫자 그대로, 10/J/Q/K는 0점입니다. 두 장 합계의 일의 자리만 점수로 사용합니다. 플레이어는 0~5점이면 추가 카드를 받습니다. 뱅커는 플레이어의 세 번째 카드와 자신의 점수에 따른 규칙으로 추가 카드를 받습니다. 학습용 간략 안내입니다.</div>
- <div style="font-size:11px;color:#888;text-align:center;margin-top:15px">연습용 무작위 카드 시뮬레이션 · 실제 카지노와 무관</div>
- </div>
-</section>
-<footer class="footer"><span>© 2026 moa. 가까운 곳에서 시작되는 새로운 순환.</span><span>직거래 전 상품 상태와 거래 장소를 확인하세요.</span></footer></main>
-<nav class="bottom-nav" aria-label="주요 메뉴">
-<button id="bottomHome" class="active"><span class="nav-icon">⌂</span><span>홈</span></button>
-<button id="bottomFav"><span class="nav-icon">♡</span><span>관심</span></button>
-<button id="bottomSell" class="sell-tab"><span class="nav-icon">＋</span><span>판매하기</span></button>
-<button id="bottomChat"><span class="nav-icon">▢</span><span>채팅</span></button>
-<button id="bottomMy"><span class="nav-icon">●</span><span>내 정보</span></button>
-<button id="bottomBet"><span class="nav-icon">⚽</span><span>MOA BET</span></button>
-<button id="bottomCasino"><span class="nav-icon">🃏</span><span>CASINO</span></button>
-</nav>
-<div class="modal" id="myModal"><div class="dialog"><h2>내 정보</h2><p>모아마켓 계정과 동네 정보를 확인할 수 있어요.</p><div style="padding:17px;border-radius:14px;background:#f6f5ff;margin:16px 0"><div style="font-size:19px;font-weight:800" id="myName"></div><div style="font-size:13px;color:#85879a;margin-top:5px" id="myEmail"></div><div style="font-size:13px;margin-top:13px">📍 <strong id="myTown"></strong></div></div><div class="actions"><button class="btn ghost" id="myTownEdit">동네 변경</button><button class="btn" id="myLogout">로그아웃</button></div><button class="linkbtn" id="closeMy">닫기</button></div></div>
-<div class="modal" id="authModal"><div class="dialog"><h2 id="authTitle">로그인</h2><p id="authDesc">moa에서 새로운 거래를 시작해 보세요.</p><form id="authForm"><div id="nicknameWrap" class="field hidden"><span>닉네임</span><input id="nickname" minlength="2" maxlength="20"></div><label class="field"><span>이메일</span><input id="email" type="email" required></label><label class="field"><span>비밀번호 (8자 이상)</span><input id="password" type="password" minlength="8" required></label><div class="actions"><button type="button" class="btn ghost" id="closeAuth">닫기</button><button class="btn" id="authSubmit">로그인</button></div></form><button class="linkbtn" id="toggleAuth">처음이신가요? 회원가입</button><div class="status" id="authStatus"></div></div></div>
-<div class="modal" id="sellModal"><div class="dialog"><h2>내 물건 판매하기</h2><p>이웃에게 판매할 상품 정보를 입력해 주세요.</p><form id="sellForm"><label class="field"><span>상품명</span><input id="pName" required minlength="2" maxlength="60"></label><label class="field"><span>가격 (원)</span><input id="pPrice" type="number" min="0" required></label><label class="field"><span>카테고리</span><select id="pCategory"><option value="디지털">디지털</option><option value="패션">패션</option><option value="라이프">생활/가구</option><option value="취미">취미/게임</option></select></label><label class="field"><span>상품 설명</span><textarea id="pDescription" maxlength="1000"></textarea></label><label class="field"><span>상품 사진 (JPG/PNG/WEBP, 4MB 이하)</span><input id="pImage" type="file" accept="image/jpeg,image/png,image/webp"><img id="pImagePreview" class="photo-preview hidden" alt="상품 사진 미리보기"></label><label class="field"><span>거래 동네</span><input id="pLocation" maxlength="50" placeholder="예: 서울 마포구"></label><div class="actions"><button type="button" class="btn ghost" id="closeSell">취소</button><button class="btn">등록하기</button></div></form><div class="status" id="sellStatus"></div></div></div>
-<div class="modal" id="townModal"><div class="dialog"><h2>내 동네 설정</h2><p>위치 권한을 허용하면 현재 동네를 자동으로 찾을 수 있어요.</p><form id="townForm"><label class="field"><span>동네 이름</span><input id="townInput" required minlength="2" maxlength="30" placeholder="예: 서울 마포구 연남동"></label><div class="actions"><button type="button" class="btn ghost" id="detectTown">현재 위치로 찾기</button><button type="button" class="btn ghost" id="closeTown">취소</button><button class="btn">저장</button></div></form><div class="status" id="townStatus"></div></div></div>
-<div class="modal" id="chatModal"><div class="dialog" style="width:min(560px,100%)"><h2>동네 채팅</h2><p id="chatSubtitle">판매자와 안전하게 대화해 보세요.</p><div id="chatList"></div><div id="chatRoom" class="hidden"><button class="linkbtn" id="backChats">← 대화 목록</button><div class="chatmessages" id="chatMessages"></div><form class="chatcompose" id="chatForm"><input id="chatInput" maxlength="2000" placeholder="메시지를 입력하세요" required><button class="btn">전송</button></form></div><div class="actions"><button class="btn ghost" id="closeChats">닫기</button></div><div class="status" id="chatStatus"></div></div></div>
-<div class="modal" id="productDetailModal"><div class="dialog" style="width:min(520px,100%)"><button class="linkbtn" id="closeProductDetail">← 상품 목록</button><img id="detailImage" class="detail-photo" alt="상품 사진"><h2 id="detailName"></h2><div id="detailPrice" class="detail-price"></div><div id="detailMeta" class="detail-meta"></div><div id="detailDescription" class="detail-description"></div><div class="actions"><button class="btn ghost" id="closeDetailBottom">닫기</button><button class="btn" id="detailChatBtn">판매자와 채팅하기</button></div><div class="status" id="detailStatus"></div></div></div>
+<header class="wrap top"><div class="brand">모아<span>금고</span></div><div class="topright"><span id="who" class="muted"></span><button id="logout" class="btn secondary hidden" onclick="logout()">로그아웃</button></div></header>
+<main class="wrap">
+<section id="auth" class="auth"><h2 id="authTitle">나만의 금융 보관함</h2><p class="muted" style="font-size:13px;line-height:1.6">계좌와 금융 메모를 한곳에서 관리하세요.</p><label class="field"><span>이메일</span><input id="email" type="email" autocomplete="username" placeholder="이메일 주소"></label><label class="field"><span>비밀번호</span><input id="password" type="password" autocomplete="current-password" placeholder="8자 이상"></label><label id="nickField" class="field hidden"><span>닉네임</span><input id="nickname" maxlength="20" placeholder="닉네임"></label><button id="authBtn" class="btn" onclick="authSubmit()">로그인</button><button id="switchAuth" class="switch" onclick="toggleAuth()">처음이신가요? 회원가입</button><div id="authStatus" class="status"></div><div class="security">계좌정보는 별도의 보관함 비밀번호로 기기에서 암호화한 뒤 저장합니다. 보관함 비밀번호를 잊으면 저장한 내용을 복구할 수 없습니다.</div></section>
+<section id="unlock" class="unlock hidden"><h2>보관함 잠금 해제</h2><p class="muted" style="font-size:13px">로그인 비밀번호와 별도로 설정한 보관함 비밀번호를 입력하세요.</p><label class="field"><span>보관함 비밀번호</span><input id="vaultPass" type="password" autocomplete="off" placeholder="8자 이상"></label><button id="unlockBtn" class="btn" style="width:100%" onclick="unlockVault()">잠금 해제</button><div id="unlockStatus" class="status"></div><div class="security">암호화 키는 서버로 전송되지 않아요. 보관함 비밀번호를 분실하면 서버 관리자도 내용을 복구할 수 없습니다.</div></section>
+<section id="app" class="hidden"><div class="hero"><div><div style="font-size:12px;font-weight:800;color:#c8c3ff">YOUR PRIVATE SPACE</div><h1>내 금융을 한눈에.</h1><p>계좌, 카드, 입출금, 메모를<br>안전하게 정리하는 나만의 공간</p></div><div class="symbol">🔐</div></div>
+<div class="stats"><div class="stat"><small>저장한 계좌</small><strong id="accountCount">0개</strong></div><div class="stat"><small>등록한 카드</small><strong id="cardCount">0개</strong></div><div class="stat"><small>이번 달 지출</small><strong id="monthExpense">0원</strong></div></div>
+<nav class="tabs"><button class="tab active" data-tab="accounts" onclick="showTab('accounts')">🏦 계좌</button><button class="tab" data-tab="cards" onclick="showTab('cards')">💳 카드</button><button class="tab" data-tab="ledger" onclick="showTab('ledger')">📊 입출금</button><button class="tab" data-tab="notes" onclick="showTab('notes')">📝 메모</button></nav>
+<div id="content"></div>
+<div class="foot">모아금고는 개인 기록용 보관함입니다. 계좌 비밀번호, 보안카드 번호, 카드 전체 번호, CVC, 인증번호는 저장하지 마세요. 공용 기기에서는 사용 후 로그아웃하세요.</div></section>
+</main>
 <script>
-let category="전체",keyword="",user=null,signup=false,showFavorites=false,selectedImageData=null,activeConversation=null,chatPoll=null,productsCache=[],detailProduct=null,sortMode="new";
+let registerMode=false, currentUser=null, vault=null, activeTab="accounts", envelope=null, showNumbers={};
 const $=id=>document.getElementById(id);
-async function api(url,options={}){const r=await fetch(url,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})},credentials:"same-origin"});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"요청에 실패했습니다.");return d}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const won=n=>Number(n).toLocaleString("ko-KR")+"원";
-async function refreshUser(){try{user=(await api("/api/me")).user}catch{user=null} $("userLabel").textContent=user?esc(user.nickname)+"님":"";$("loginBtn").classList.toggle("hidden",!!user);$("logoutBtn").classList.toggle("hidden",!user);if(user){try{const p=await api("/api/profile");$("townName").textContent=p.neighborhood}catch{}}else $("townName").textContent="동네 미설정"}
-async function loadProducts(){try{const params=new URLSearchParams();if(category!=="전체")params.set("category",category);if(keyword)params.set("search",keyword);const data=showFavorites?await api("/api/favorites"):await api("/api/products?"+params);const list=data.products;list.sort((a,b)=>sortMode==="low"?Number(a.price)-Number(b.price):sortMode==="high"?Number(b.price)-Number(a.price):Number(b.id)-Number(a.id));productsCache=list;$("listTitle").textContent=showFavorites?"관심목록":"우리 동네 중고거래";$("productGrid").innerHTML=list.length?list.map(p=>`<article class="product" onclick="openProductDetail(${p.id})" style="cursor:pointer"><div class="photo">${p.image_data?`<img src="${esc(p.image_data)}" alt="${esc(p.name)}">`:esc(p.emoji||"📦")}<button class="heart ${p.is_favorite?"on":""}" title="관심상품" onclick="event.stopPropagation();favorite(${p.id})">${p.is_favorite?"♥":"♡"}</button></div><div class="pbody"><div class="pname">${esc(p.name)}</div><div class="price">${won(p.price)}</div><div class="meta"><span>${esc(p.location||"동네 미설정")}</span><span>${esc(p.seller||"이웃")}</span></div><div class="meta"><span>${esc(p.category)}</span>${user&&p.seller===user.nickname?`<button class="linkbtn" style="padding:0" onclick="event.stopPropagation();deleteProduct(${p.id})">삭제</button>`:p.seller?`<button class="linkbtn" style="padding:0" onclick="event.stopPropagation();startChat(${p.id})">채팅하기</button>`:""}</div></div></article>`).join(""):`<div class="empty">${showFavorites?"아직 관심 등록한 상품이 없어요.":"등록된 상품이 없어요. 첫 상품을 올려보세요!"}</div>`}catch(e){$("productGrid").innerHTML=`<div class="empty">서버에 연결할 수 없습니다.<br>${esc(e.message)}</div>`}}
-function openProductDetail(id){const p=productsCache.find(x=>x.id===id);if(!p)return;detailProduct=p;$("detailImage").src=p.image_data||"";$("detailImage").classList.toggle("hidden",!p.image_data);$("detailName").textContent=p.name;$("detailPrice").textContent=won(p.price);$("detailMeta").textContent=[p.seller||"이웃",p.location||"동네 미설정",p.category].join(" · ");$("detailDescription").textContent=p.description||"상품 설명이 등록되지 않았어요.";$("detailChatBtn").classList.toggle("hidden",!!(user&&p.seller===user.nickname));$("detailStatus").textContent="";$("productDetailModal").classList.add("show")}
-$("closeProductDetail").onclick=()=>$("productDetailModal").classList.remove("show");$("closeDetailBottom").onclick=()=>$("productDetailModal").classList.remove("show");$("detailChatBtn").onclick=()=>{if(!detailProduct)return;const id=detailProduct.id;$("productDetailModal").classList.remove("show");startChat(id)};
-async function favorite(id){if(!user){openAuth();$("authStatus").textContent="관심상품은 로그인 후 이용할 수 있어요.";return}try{await api(`/api/products/${id}/favorite`,{method:"POST"});await loadProducts()}catch(e){alert(e.message)}}
-async function deleteProduct(id){if(!confirm("상품을 삭제할까요?"))return;try{await api("/api/products/"+id,{method:"DELETE"});await loadProducts()}catch(e){alert(e.message)}}
-function openAuth(){signup=false;setAuth();$("authModal").classList.add("show")}
-function setAuth(){$("authTitle").textContent=signup?"회원가입":"로그인";$("authDesc").textContent=signup?"이웃과 거래할 계정을 만들어 보세요.":"모아마켓에서 이웃과 거래해 보세요.";$("nicknameWrap").classList.toggle("hidden",!signup);$("nickname").required=signup;$("authSubmit").textContent=signup?"가입하기":"로그인";$("toggleAuth").textContent=signup?"이미 계정이 있나요? 로그인":"처음이신가요? 회원가입";$("authStatus").textContent=""}
-$("bottomHome").onclick=()=>{showFavorites=false;category="전체";keyword="";$("searchInput").value="";loadProducts();window.scrollTo({top:0,behavior:"smooth"});document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.id==="bottomHome"))};
-$("bottomFav").onclick=()=>{$("favNav").click();document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.id==="bottomFav"))};
-$("bottomSell").onclick=()=>$("sellBtn").click();
-$("sortProducts").onchange=e=>{sortMode=e.target.value;loadProducts()};
-$("closeMy").onclick=()=>$("myModal").classList.remove("show");
-$("myTownEdit").onclick=()=>{$("myModal").classList.remove("show");$("townEdit").click()};
-$("myLogout").onclick=()=>{$("myModal").classList.remove("show");$("logoutBtn").click()};
-$("bottomChat").onclick=()=>$("chatBtn").click();
-$("bottomMy").onclick=()=>{if(!user){openAuth();return}$("myName").textContent=user.nickname;$("myEmail").textContent=user.email;$("myTown").textContent=$("townName").textContent;$("myModal").classList.add("show")};
-
-function showMarketplace(){ $("bettingSection").classList.add("hidden");$("products").classList.remove("hidden");$("bottomBet").classList.remove("active");$("bottomHome").classList.add("active"); }
-async function showMoaBet(){if(!user){openAuth();$("authStatus").textContent="MOA BET은 로그인 후 이용할 수 있어요.";return}$("products").classList.add("hidden");$("bettingSection").classList.remove("hidden");$("bottomHome").classList.remove("active");$("bottomBet").classList.add("active");await loadMoaBet();$("bettingSection").scrollIntoView({behavior:"smooth",block:"start"});}
-async function loadMoaBet(){try{const d=await api("/api/moa-bet");$("betBalance").textContent=Number(d.balance).toLocaleString("ko-KR")+" P";$("betMatches").innerHTML=d.matches.map(m=>{const draw=m.draw_odds>0?'<button class="chip" onclick="placeMoaBet('+m.id+',\'draw\')">무 <b>'+m.draw_odds.toFixed(2)+'</b></button>':"";return '<article class="product" style="padding:15px;cursor:default"><div style="font-size:11px;color:#6257e8;font-weight:800">'+esc(m.league)+'</div><div style="font-size:17px;font-weight:800;margin:12px 0">'+esc(m.home_team)+' <span style="color:#999">VS</span> '+esc(m.away_team)+'</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="chip" onclick="placeMoaBet('+m.id+',\'home\')">홈 <b>'+Number(m.home_odds).toFixed(2)+'</b></button>'+draw+'<button class="chip" onclick="placeMoaBet('+m.id+',\'away\')">원정 <b>'+Number(m.away_odds).toFixed(2)+'</b></button></div></article>'}).join("")||'<div class="empty">현재 참여할 수 있는 경기가 없습니다.</div>';$("betHistory").innerHTML=d.bets.length?d.bets.map(b=>'<div style="padding:10px 6px;border-bottom:1px solid #eee;font-size:13px"><b>'+esc(b.home_team)+' vs '+esc(b.away_team)+'</b><div style="color:#777;margin-top:5px">'+({home:"홈 승",draw:"무승부",away:"원정 승"}[b.selection])+' · '+Number(b.stake).toLocaleString('ko-KR')+'P · 배당 '+Number(b.odds).toFixed(2)+' · 예상 '+Number(b.potential_payout).toLocaleString('ko-KR')+'P</div><div style="color:#6257e8;margin-top:3px">'+esc(b.status)+'</div></div>').join(""):'<div class="empty">아직 참여한 예측이 없어요.</div>';$("betStatus").textContent=""}catch(e){$("betStatus").textContent=e.message;$("betBalance").textContent="로그인 후 확인";}}
-async function placeMoaBet(matchId,selection){const stake=Number($("betStake").value);if(!Number.isSafeInteger(stake)||stake<100||stake>10000){$("betStatus").textContent="100~10,000P 사이로 입력해 주세요.";return}if(!confirm(stake.toLocaleString("ko-KR")+"P를 사용해 결과를 예측할까요?"))return;try{const d=await api("/api/moa-bet",{method:"POST",body:JSON.stringify({matchId,selection,stake})});$("betStatus").textContent="참여 완료! 예상 적중 포인트는 "+d.potentialPayout.toLocaleString("ko-KR")+"P입니다." ;await loadMoaBet()}catch(e){$("betStatus").textContent=e.message}}
-$("betNav").onclick=e=>{e.preventDefault();showMoaBet()};$("bottomBet").onclick=showMoaBet;
-function showCasino(){if(!user){openAuth();$("authStatus").textContent="연습 게임 메뉴를 열려면 로그인해 주세요.";return}$("products").classList.add("hidden");$("bettingSection").classList.add("hidden");$("casinoSection").classList.remove("hidden");$("bottomHome").classList.remove("active");$("bottomBet").classList.remove("active");$("bottomCasino").classList.add("active");$("casinoSection").scrollIntoView({behavior:"smooth",block:"start"});}
-function closeCasino(){$("casinoSection").classList.add("hidden");$("products").classList.remove("hidden");$("bottomCasino").classList.remove("active");$("bottomHome").classList.add("active");}
-function baccaratDeck(){const suits=["♠","♥","♦","♣"],ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"],d=[];for(const s of suits)for(const r of ranks)d.push({s,r,v:r==="A"?1:["10","J","Q","K"].includes(r)?0:Number(r)});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]];}return d;}
-const baccaratScore=a=>a.reduce((n,c)=>n+c.v,0)%10;
-function baccaratRound(){const d=baccaratDeck(),p=[d.pop(),d.pop()],b=[d.pop(),d.pop()];let ps=baccaratScore(p),bs=baccaratScore(b);if(ps<8&&bs<8){let third=null;if(ps<=5){p.push(d.pop());third=p[p.length-1];ps=baccaratScore(p);}let draw=!third?bs<=5:bs<=2||(bs===3&&third.v!==8)||(bs===4&&third.v>=2&&third.v<=7)||(bs===5&&third.v>=4&&third.v<=7)||(bs===6&&(third.v===6||third.v===7));if(draw)b.push(d.pop());bs=baccaratScore(b);}const fmt=a=>a.map(c=>c.s+c.r).join("　");$("bacPlayerCards").textContent=fmt(p);$("bacBankerCards").textContent=fmt(b);$("bacPlayerScore").textContent=ps;$("bacBankerScore").textContent=bs;$("bacResult").textContent=ps===bs?"무승부":ps>bs?"플레이어 승리":"뱅커 승리";}
-
-function standardDeck(){const suits=["♠","♥","♦","♣"],ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"],d=[];for(const suit of suits)for(const rank of ranks)d.push({suit,rank});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]];}return d;}
-function cardHTML(c){const red=c.suit==="♥"||c.suit==="♦";return '<div class="play-card '+(red?"red":"black")+'"><span>'+c.rank+c.suit+'</span><span class="card-bottom">'+c.rank+c.suit+'</span></div>';}
-function showCasinoGame(name){["draw","blackjack","memory","baccarat"].forEach(g=>$(g+"Game").classList.toggle("hidden",g!==name));document.querySelectorAll(".casino-tab").forEach(b=>b.classList.toggle("active",b.dataset.game===name));}
-$("casinoTabs").onclick=e=>{const b=e.target.closest("[data-game]");if(b)showCasinoGame(b.dataset.game);};
-function drawCards(n){const d=standardDeck(),cards=Array.from({length:n},()=>d.pop());$("drawCards").innerHTML=cards.map(c=>cardHTML(c)).join("");$("drawNote").textContent=n+"장을 뽑았습니다. 카드는 무작위로 선택됐어요.";}
-$("drawOne").onclick=()=>drawCards(1);$("drawFive").onclick=()=>drawCards(5);
-let bjDeck=[],bjPlayer=[],bjDealer=[],bjOver=true;
-function bjValue(hand){let total=0,aces=0;hand.forEach(c=>{if(c.rank==="A"){total+=11;aces++;}else total+=["J","Q","K"].includes(c.rank)?10:Number(c.rank);});while(total>21&&aces){total-=10;aces--;}return total;}
-function bjRender(revealDealer=false){$("bjPlayerCards").innerHTML=bjPlayer.map(cardHTML).join("");$("bjDealerCards").innerHTML=bjDealer.map((c,i)=>i===1&&!revealDealer?'<div class="play-card black"><span>?</span><span class="card-bottom">?</span></div>':cardHTML(c)).join("");$("bjPlayerScore").textContent=bjValue(bjPlayer);$("bjDealerScore").textContent=revealDealer?bjValue(bjDealer):"숨김";$("bjHit").disabled=bjOver;$("bjStand").disabled=bjOver;}
-function bjFinish(msg){bjOver=true;bjRender(true);$("bjResult").textContent=msg;}
-$("bjStart").onclick=()=>{bjDeck=standardDeck();bjPlayer=[bjDeck.pop(),bjDeck.pop()];bjDealer=[bjDeck.pop(),bjDeck.pop()];bjOver=false;bjRender(false);$("bjResult").textContent="카드를 더 받거나 그만 받을 수 있어요.";if(bjValue(bjPlayer)===21)bjStandRound();};
-$("bjHit").onclick=()=>{if(bjOver)return;bjPlayer.push(bjDeck.pop());if(bjValue(bjPlayer)>21)bjFinish("21을 넘었어요. 다음 게임에서 다시 도전해 보세요.");else if(bjValue(bjPlayer)===21)bjStandRound();else bjRender(false);};
-function bjStandRound(){if(bjOver)return;while(bjValue(bjDealer)<17)bjDealer.push(bjDeck.pop());const p=bjValue(bjPlayer),d=bjValue(bjDealer);bjFinish(p>d?"내 점수가 더 높아요!":p<d?"딜러 점수가 더 높아요.":"비겼어요!");}
-$("bjStand").onclick=bjStandRound;
-let memoryDeck=[],memoryOpen=[],memoryMatched=0,memoryLock=false;
-function memoryStart(){const faces=["♠","♥","♦","♣","★","◆"],arr=[...faces,...faces].sort(()=>Math.random()-.5);memoryDeck=arr.map((face,i)=>({face,i}));memoryOpen=[];memoryMatched=0;memoryLock=false;$("memoryCount").textContent="0 / 6";$("memoryNote").textContent="카드를 눌러 같은 그림을 찾아보세요.";memoryRender();}
-function memoryRender(){$("memoryGrid").innerHTML=memoryDeck.map(c=>'<button class="memory-card '+(c.matched?"matched":memoryOpen.includes(c.i)?"revealed":"")+'" data-card="'+c.i+'" '+(c.matched?"disabled":"")+'>'+(c.matched||memoryOpen.includes(c.i)?c.face:"?")+'</button>').join("");}
-$("memoryGrid").onclick=e=>{const b=e.target.closest("[data-card]");if(!b||memoryLock)return;const i=Number(b.dataset.card);if(memoryDeck[i].matched||memoryOpen.includes(i))return;memoryOpen.push(i);memoryRender();if(memoryOpen.length===2){const [a,z]=memoryOpen;if(memoryDeck[a].face===memoryDeck[z].face){memoryDeck[a].matched=memoryDeck[z].matched=true;memoryMatched++;memoryOpen=[];$("memoryCount").textContent=memoryMatched+" / 6";memoryRender();if(memoryMatched===6)$("memoryNote").textContent="모든 짝을 찾았어요! 잘했어요.";}else{memoryLock=true;setTimeout(()=>{memoryOpen=[];memoryLock=false;memoryRender();},700);}}};
-$("memoryRestart").onclick=memoryStart;
-memoryStart();
-
-$("casinoNav").onclick=e=>{e.preventDefault();showCasino()};$("bottomCasino").onclick=showCasino;$("casinoBack").onclick=closeCasino;$("bacDeal").onclick=baccaratRound;$("bacExplain").onclick=()=>$("bacRules").classList.toggle("hidden");
-$("backMarket").onclick=()=>{showMarketplace();$("products").scrollIntoView({behavior:"smooth"})};
-
-$("loginBtn").onclick=openAuth;$("closeAuth").onclick=()=>$("authModal").classList.remove("show");$("toggleAuth").onclick=()=>{signup=!signup;setAuth()};
-$("authForm").onsubmit=async e=>{e.preventDefault();try{const body={email:$("email").value,password:$("password").value};if(signup)body.nickname=$("nickname").value;await api(signup?"/api/register":"/api/login",{method:"POST",body:JSON.stringify(body)});$("authModal").classList.remove("show");e.target.reset();await refreshUser();await loadProducts()}catch(err){$("authStatus").textContent=err.message}};
-$("logoutBtn").onclick=async()=>{try{await api("/api/logout",{method:"POST"})}finally{await refreshUser();await loadProducts()}};
-$("sellBtn").onclick=()=>{if(!user){openAuth();$("authStatus").textContent="판매글 작성은 로그인 후 이용할 수 있어요.";return}$("sellModal").classList.add("show")};$("closeSell").onclick=()=>$("sellModal").classList.remove("show");
-$("sellForm").onsubmit=async e=>{e.preventDefault();try{await api("/api/products",{method:"POST",body:JSON.stringify({name:$("pName").value,price:Number($("pPrice").value),category:$("pCategory").value,description:$("pDescription").value,location:$("pLocation").value||$("townName").textContent,emoji:"📦",imageData:selectedImageData})});$("sellModal").classList.remove("show");e.target.reset();selectedImageData=null;$("pImagePreview").classList.add("hidden");showFavorites=false;category="전체";keyword="";await loadProducts()}catch(err){$("sellStatus").textContent=err.message}};
-$("townEdit").onclick=()=>{if(!user){openAuth();$("authStatus").textContent="동네 설정은 로그인 후 이용할 수 있어요.";return}$("townModal").classList.add("show");detectTown()};$("closeTown").onclick=()=>$("townModal").classList.remove("show");
-$("pImage").onchange=e=>{const file=e.target.files[0];selectedImageData=null;$("pImagePreview").classList.add("hidden");if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>4*1024*1024){$("sellStatus").textContent="JPG, PNG, WEBP 사진을 4MB 이하로 선택해 주세요.";e.target.value="";return}const reader=new FileReader();reader.onload=()=>{selectedImageData=reader.result;$("pImagePreview").src=selectedImageData;$("pImagePreview").classList.remove("hidden")};reader.readAsDataURL(file)};
-async function detectTown(){if(!navigator.geolocation){$("townStatus").textContent="이 브라우저는 위치 기능을 지원하지 않습니다.";return}$("townStatus").textContent="현재 위치를 확인하고 있어요…";navigator.geolocation.getCurrentPosition(async pos=>{try{const d=await api(`/api/location/reverse?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`);$("townInput").value=d.neighborhood;$("townStatus").textContent="동네를 찾았어요. 저장을 눌러 주세요."}catch(e){$("townStatus").textContent=e.message}},err=>{$("townStatus").textContent=err.code===1?"위치 권한을 허용해야 자동으로 찾을 수 있어요.":"위치를 확인할 수 없습니다. 직접 입력해 주세요."},{enableHighAccuracy:false,timeout:12000,maximumAge:300000})}
-$("detectTown").onclick=detectTown;
-async function showChats(){if(!user){openAuth();$("authStatus").textContent="채팅은 로그인 후 이용할 수 있어요.";return}$("chatModal").classList.add("show");$("chatList").classList.remove("hidden");$("chatRoom").classList.add("hidden");$("chatSubtitle").textContent="대화 중인 이웃";try{const d=await api("/api/conversations");$("chatList").innerHTML=d.conversations.length?d.conversations.map(c=>`<div class="chatrow" onclick="openConversation(${c.id})"><img class="chatthumb" src="${c.image_data||""}" alt=""><div><strong>${esc(c.other_nickname)}</strong><div style="font-size:13px;color:#777">${esc(c.product_name)} · ${esc(c.last_message||"대화를 시작해 보세요")}</div></div></div>`).join(""):"<div class='empty'>아직 대화가 없어요. 상품에서 채팅하기를 눌러 보세요.</div>"}catch(e){$("chatStatus").textContent=e.message}}
-async function startChat(productId){if(!user){openAuth();$("authStatus").textContent="판매자와 채팅하려면 로그인해 주세요.";return}try{const d=await api("/api/conversations",{method:"POST",body:JSON.stringify({productId})});$("chatModal").classList.add("show");await openConversation(d.conversationId)}catch(e){alert(e.message)}}
-async function openConversation(id){activeConversation=id;$("chatList").classList.add("hidden");$("chatRoom").classList.remove("hidden");await loadChatMessages();if(chatPoll)clearInterval(chatPoll);chatPoll=setInterval(()=>{if(activeConversation)loadChatMessages()},5000)}
-async function loadChatMessages(){if(!activeConversation)return;try{const d=await api(`/api/conversations/${activeConversation}/messages`);$("chatMessages").innerHTML=d.messages.map(m=>`<div class="bubble ${m.sender_id===user.id?"mine":""}">${esc(m.body)}</div>`).join("");$("chatMessages").scrollTop=$("chatMessages").scrollHeight}catch(e){$("chatStatus").textContent=e.message}}
-$("chatForm").onsubmit=async e=>{e.preventDefault();const body=$("chatInput").value.trim();if(!body||!activeConversation)return;try{await api(`/api/conversations/${activeConversation}/messages`,{method:"POST",body:JSON.stringify({body})});$("chatInput").value="";await loadChatMessages()}catch(err){$("chatStatus").textContent=err.message}};
-$("messagesNav").onclick=e=>{e.preventDefault();showChats()};$("chatBtn").onclick=showChats;$("backChats").onclick=()=>{if(chatPoll)clearInterval(chatPoll);activeConversation=null;showChats()};$("closeChats").onclick=()=>{if(chatPoll)clearInterval(chatPoll);activeConversation=null;$("chatModal").classList.remove("show")};
-$("townForm").onsubmit=async e=>{e.preventDefault();try{const d=await api("/api/profile",{method:"PUT",body:JSON.stringify({neighborhood:$("townInput").value})});$("townName").textContent=d.neighborhood;$("townModal").classList.remove("show")}catch(err){$("townStatus").textContent=err.message}};
-$("filters").onclick=e=>{const b=e.target.closest("[data-category]");if(!b)return;showFavorites=false;category=b.dataset.category;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));loadProducts()};
-$("searchBtn").onclick=()=>{showFavorites=false;keyword=$("searchInput").value.trim();loadProducts()};$("searchInput").onkeydown=e=>{if(e.key==="Enter")$("searchBtn").click()};
-$("resetBtn").onclick=()=>{showFavorites=false;category="전체";keyword="";$("searchInput").value="";document.querySelectorAll(".chip").forEach((x,i)=>x.classList.toggle("active",i===0));loadProducts()};
-$("favNav").onclick=e=>{e.preventDefault();if(!user){openAuth();return}showFavorites=true;loadProducts();$("products").scrollIntoView({behavior:"smooth"})};
-refreshUser().then(loadProducts);
+const money=n=>Number(n||0).toLocaleString("ko-KR")+"원";
+function toggleAuth(){registerMode=!registerMode;$("authTitle").textContent=registerMode?"회원가입":"나만의 금융 보관함";$("authBtn").textContent=registerMode?"가입하고 시작":"로그인";$("switchAuth").textContent=registerMode?"이미 계정이 있나요? 로그인":"처음이신가요? 회원가입";$("nickField").classList.toggle("hidden",!registerMode);$("authStatus").textContent="";}
+async function api(url,opts={}){const r=await fetch(url,{credentials:"same-origin",headers:{"Content-Type":"application/json",...(opts.headers||{})},...opts});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"요청을 처리하지 못했습니다.");return d}
+async function authSubmit(){const email=$("email").value.trim(),password=$("password").value;try{const data=registerMode?await api("/api/register",{method:"POST",body:JSON.stringify({email,password,nickname:$("nickname").value.trim()})}):await api("/api/login",{method:"POST",body:JSON.stringify({email,password})});currentUser=data.user;await beginVault()}catch(e){$("authStatus").textContent=e.message}}
+async function beginVault(){ $("auth").classList.add("hidden");$("who").textContent=currentUser.nickname+"님";$("logout").classList.remove("hidden");try{const d=await api("/api/vault");envelope=d.envelope;if(envelope){$("unlock").classList.remove("hidden");$("vaultPass").focus()}else{const p=prompt("새 보관함 비밀번호를 설정해 주세요. 8자 이상입니다.\n로그인 비밀번호와 다르게 설정하세요.");if(p===null){await logout();return}if(p.length<8){alert("8자 이상으로 설정해 주세요.");await logout();return}await createVault(p)}}catch(e){alert(e.message);await logout()}}
+async function deriveKey(pass,salt){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:310000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+function b64(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes)))}
+function un64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function encryptVault(pass,data){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(pass,salt),plain=new TextEncoder().encode(JSON.stringify(data)),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,plain);return {v:1,salt:b64(salt),iv:b64(iv),ciphertext:b64(cipher)}}
+async function decryptVault(pass,env){const key=await deriveKey(pass,un64(env.salt));const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(env.iv)},key,un64(env.ciphertext));return JSON.parse(new TextDecoder().decode(plain))}
+async function createVault(pass){vault={accounts:[],cards:[],ledger:[],notes:[]};await saveVault(pass);$("unlock").classList.add("hidden");$("app").classList.remove("hidden");render()}
+async function unlockVault(){const p=$("vaultPass").value;if(!p)return $("unlockStatus").textContent="비밀번호를 입력하세요.";try{vault=await decryptVault(p,envelope);window.vaultPassword=p;$("unlock").classList.add("hidden");$("app").classList.remove("hidden");$("unlockStatus").textContent="";render()}catch{$("unlockStatus").textContent="비밀번호가 틀렸거나 보관함 데이터가 손상됐습니다."}}
+async function saveVault(pass=window.vaultPassword){if(!pass)throw Error("보관함이 잠겨 있습니다.");const env=await encryptVault(pass,vault);await api("/api/vault",{method:"PUT",body:JSON.stringify({envelope:env})});envelope=env}
+async function logout(){try{await api("/api/logout",{method:"POST"})}catch{}currentUser=null;vault=null;envelope=null;window.vaultPassword=null;$("app").classList.add("hidden");$("unlock").classList.add("hidden");$("auth").classList.remove("hidden");$("logout").classList.add("hidden");$("who").textContent="";$("password").value="";$("vaultPass").value=""}
+function showTab(t){activeTab=t;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));render()}
+function render(){if(!vault)return;$("accountCount").textContent=vault.accounts.length+"개";$("cardCount").textContent=vault.cards.length+"개";const m=new Date().toISOString().slice(0,7);$("monthExpense").textContent=money(vault.ledger.filter(x=>x.type==="지출"&&x.date?.startsWith(m)).reduce((a,x)=>a+Number(x.amount),0));const titles={accounts:["계좌 보관함","계좌 추가"],cards:["카드 관리","카드 추가"],ledger:["입출금 기록","내역 추가"],notes:["중요 메모","메모 추가"]};const [title,add]=titles[activeTab];let html='<div class="sectionhead"><div><h2>'+title+'</h2><div class="muted" style="font-size:12px;margin-top:5px">이 기기에서 암호화해 저장됩니다</div></div><button class="btn" onclick="openForm()">'+add+'</button></div>';html+='<div id="formSlot"></div>';const arr=vault[activeTab];if(!arr.length)html+='<div class="empty">아직 저장된 내용이 없어요.<br>오른쪽 위 버튼으로 추가해 보세요.</div>';else html+='<div class="list">'+arr.map((x,i)=>itemHtml(x,i)).join("")+'</div>';$("content").innerHTML=html}
+function itemHtml(x,i){if(activeTab==="accounts"){const shown=!!showNumbers[i];return '<article class="item"><div class="itemtop"><div><h3>🏦 '+esc(x.bank)+'</h3><div class="rowmeta"><span class="pill">'+esc(x.kind||"계좌")+'</span><span>'+esc(x.holder||"")+'</span></div></div><span class="muted">계좌</span></div><div class="number">'+(shown?esc(x.number):"•••• •••• "+esc((x.number||"").slice(-4)))+'</div><p>'+esc(x.memo||"메모 없음")+'</p><div class="itemactions"><button onclick="toggleNumber('+i+')">'+(shown?"가리기":"번호 보기")+'</button><button onclick="copyAccount('+i+')">복사</button><button class="delete" onclick="removeItem('+i+')">삭제</button></div></article>'}
+if(activeTab==="cards")return '<article class="item"><div class="itemtop"><div><h3>💳 '+esc(x.name)+'</h3><div class="rowmeta"><span class="pill">'+esc(x.bank||"")+'</span><span>결제일 '+esc(x.payday||"-")+'</span></div></div></div><div class="number">•••• '+esc(x.last4||"미입력")+'</div><p>'+esc(x.memo||"")+'</p><div class="itemactions"><button class="delete" onclick="removeItem('+i+')">삭제</button></div></article>';
+if(activeTab==="ledger")return '<article class="item"><div class="itemtop"><div><h3>'+ (x.type==="수입"?"🟢":"🔴")+' '+esc(x.title||x.type)+'</h3><div class="rowmeta"><span class="pill">'+esc(x.type)+'</span><span>'+esc(x.date)+'</span></div></div><strong>'+money(x.amount)+'</strong></div><p>'+esc(x.memo||"")+'</p><div class="itemactions"><button class="delete" onclick="removeItem('+i+')">삭제</button></div></article>';
+return '<article class="item"><div class="itemtop"><h3>📝 '+esc(x.title)+'</h3><span class="muted">'+esc(x.date||"")+'</span></div><p style="white-space:pre-wrap">'+esc(x.body)+'</p><div class="itemactions"><button class="delete" onclick="removeItem('+i+')">삭제</button></div></article>'}
+function toggleNumber(i){showNumbers[i]=!showNumbers[i];render()}
+async function copyAccount(i){try{await navigator.clipboard.writeText(vault.accounts[i].number);alert("계좌번호를 복사했어요.")}catch{alert("복사할 수 없습니다. 번호 보기로 확인해 주세요.")}}
+function openForm(){const slot=$("formSlot");let fields="";if(activeTab==="accounts")fields='<label class="field"><span>은행명</span><input id="fBank" placeholder="예: 카카오뱅크" required></label><div class="formgrid"><label class="field"><span>계좌번호</span><input id="fNumber" inputmode="numeric" placeholder="계좌번호" required></label><label class="field"><span>예금주</span><input id="fHolder" placeholder="예금주명"></label></div><label class="field"><span>계좌 종류</span><select id="fKind"><option>입출금</option><option>저축</option><option>급여</option><option>기타</option></select></label><label class="field"><span>메모</span><input id="fMemo" placeholder="선택 입력"></label>';
+if(activeTab==="cards")fields='<label class="field"><span>카드 별칭</span><input id="fName" placeholder="예: 생활비 카드" required></label><div class="formgrid"><label class="field"><span>카드사</span><input id="fBank" placeholder="카드사"></label><label class="field"><span>카드 끝 4자리만</span><input id="fLast4" maxlength="4" inputmode="numeric" placeholder="1234"></label></div><label class="field"><span>결제일</span><input id="fPayday" placeholder="예: 매월 14일"></label><label class="field"><span>메모</span><input id="fMemo"></label>';
+if(activeTab==="ledger")fields='<div class="formgrid"><label class="field"><span>구분</span><select id="fType"><option>지출</option><option>수입</option></select></label><label class="field"><span>날짜</span><input id="fDate" type="date" value="'+new Date().toISOString().slice(0,10)+'"></label></div><label class="field"><span>내용</span><input id="fTitle" placeholder="예: 교통비" required></label><label class="field"><span>금액</span><input id="fAmount" type="number" min="1" step="1" placeholder="금액" required></label><label class="field"><span>메모</span><input id="fMemo"></label>';
+if(activeTab==="notes")fields='<label class="field"><span>제목</span><input id="fTitle" placeholder="메모 제목" required></label><label class="field"><span>내용</span><textarea id="fBody" placeholder="기억할 내용을 적어 주세요"></textarea></label>';
+slot.innerHTML='<div class="formpanel"><div class="sectionhead"><h2>새 항목 저장</h2></div>'+fields+'<div class="formactions"><button class="btn secondary" onclick="$(\'formSlot\').innerHTML=\'\'">취소</button><button class="btn" onclick="addItem()">저장하기</button></div><div id="formError" class="status"></div></div>'}
+async function addItem(){const v=id=>$(id)?.value?.trim()||"";let x;if(activeTab==="accounts"){if(!v("fBank")||!v("fNumber"))return $("formError").textContent="은행명과 계좌번호를 입력하세요.";x={bank:v("fBank"),number:v("fNumber").replace(/[\s-]/g,""),holder:v("fHolder"),kind:v("fKind"),memo:v("fMemo")};if(!/^\d{6,30}$/.test(x.number))return $("formError").textContent="계좌번호는 숫자만 6~30자리로 입력하세요."}
+if(activeTab==="cards"){if(!v("fName"))return $("formError").textContent="카드 별칭을 입력하세요.";if(v("fLast4")&&!/^\d{4}$/.test(v("fLast4")))return $("formError").textContent="카드 끝 4자리를 입력하세요.";x={name:v("fName"),bank:v("fBank"),last4:v("fLast4"),payday:v("fPayday"),memo:v("fMemo")}}
+if(activeTab==="ledger"){const amount=Number(v("fAmount"));if(!v("fTitle")||!Number.isSafeInteger(amount)||amount<1)return $("formError").textContent="내용과 올바른 금액을 입력하세요.";x={type:v("fType"),date:v("fDate"),title:v("fTitle"),amount,memo:v("fMemo")}}
+if(activeTab==="notes"){if(!v("fTitle"))return $("formError").textContent="제목을 입력하세요.";x={title:v("fTitle"),body:v("fBody"),date:new Date().toISOString().slice(0,10)}}
+vault[activeTab].unshift(x);try{await saveVault();render()}catch(e){vault[activeTab].shift();$("formError").textContent=e.message}}
+async function removeItem(i){if(!confirm("이 항목을 삭제할까요?"))return;const [x]=vault[activeTab].splice(i,1);try{await saveVault();render()}catch(e){vault[activeTab].splice(i,0,x);alert(e.message)}}
+(async()=>{try{const d=await api("/api/me");if(d.user){currentUser=d.user;await beginVault()}}catch{}})();
 </script></body></html>
