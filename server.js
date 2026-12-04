@@ -122,8 +122,37 @@ app.use(express.static(path.join(__dirname, "public")));
 
 const cleanUser = u => ({ id: u.id, email: u.email, nickname: u.nickname });
 const requireAuth = (req,res,next) => req.session.user ? next() : res.status(401).json({error:"로그인이 필요합니다."});
+db.exec(`
+CREATE TABLE IF NOT EXISTS private_vaults (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  envelope TEXT NOT NULL,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+`);
+
 
 app.get("/api/health", (req,res) => res.json({ok:true, service:"moa-market"}));
+app.get("/api/vault", requireAuth, (req,res) => {
+  const row=db.prepare("SELECT envelope,updated_at FROM private_vaults WHERE user_id=?").get(req.session.user.id);
+  res.json({envelope:row ? JSON.parse(row.envelope) : null, updatedAt:row?.updated_at || null});
+});
+app.put("/api/vault", requireAuth, (req,res) => {
+  const envelope=(req.body||{}).envelope;
+  if (!envelope || envelope.v!==1 || typeof envelope.salt!=="string" || typeof envelope.iv!=="string" || typeof envelope.ciphertext!=="string" ||
+      envelope.salt.length>100 || envelope.iv.length>100 || envelope.ciphertext.length>2000000) {
+    return res.status(400).json({error:"암호화된 보관함 데이터 형식이 올바르지 않습니다."});
+  }
+  try {
+    const decoded=Buffer.from(envelope.ciphertext,"base64");
+    if(decoded.length<16 || !/^[A-Za-z0-9+/]+=*$/.test(envelope.ciphertext)) throw new Error("invalid");
+    db.prepare("INSERT INTO private_vaults(user_id,envelope,updated_at) VALUES (?,?,CURRENT_TIMESTAMP) ON CONFLICT(user_id) DO UPDATE SET envelope=excluded.envelope,updated_at=CURRENT_TIMESTAMP")
+      .run(req.session.user.id,JSON.stringify(envelope));
+    res.json({ok:true});
+  } catch {
+    res.status(400).json({error:"보관함 저장 데이터가 올바르지 않습니다."});
+  }
+});
+
 
 function ensureMoaWallet(userId) {
   db.prepare("INSERT OR IGNORE INTO moa_wallets(user_id,balance) VALUES (?,10000)").run(userId);
