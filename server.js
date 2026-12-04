@@ -5,6 +5,7 @@ const Database = require("better-sqlite3");
 const bcrypt = require("bcryptjs");
 const helmet = require("helmet");
 const path = require("path");
+const crypto = require("crypto");
 
 const app = express();
 // Render 프록시 뒤에서도 HTTPS 세션 쿠키가 정상 설정되도록 합니다.
@@ -126,6 +127,14 @@ app.use(express.static(path.join(__dirname, "public")));
 const cleanUser = u => ({ id: u.id, username: u.username || (u.email || "").split("@")[0], nickname: u.nickname });
 const requireAuth = (req,res,next) => req.session.user ? next() : res.status(401).json({error:"로그인이 필요합니다."});
 db.exec(`
+CREATE TABLE IF NOT EXISTS private_passkeys (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  credential_id TEXT NOT NULL UNIQUE,
+  public_key TEXT NOT NULL,
+  sign_count INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 CREATE TABLE IF NOT EXISTS private_vaults (
   user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   envelope TEXT NOT NULL,
@@ -133,6 +142,74 @@ CREATE TABLE IF NOT EXISTS private_vaults (
 );
 `);
 
+
+
+const b64url = value => Buffer.from(value).toString("base64url");
+const fromB64url = value => Buffer.from(String(value||""), "base64url");
+const webauthnOrigin = req => `https://${req.get("host")}`;
+const webauthnRpId = req => req.hostname;
+function validClientData(encoded, expectedType, challenge, origin) {
+  const data = JSON.parse(fromB64url(encoded).toString("utf8"));
+  return data.type === expectedType && data.challenge === challenge && data.origin === origin;
+}
+app.post("/api/passkeys/register/options", requireAuth, (req,res) => {
+  const challenge = b64url(crypto.randomBytes(32));
+  req.session.passkeyChallenge = challenge;
+  const user = req.session.user;
+  res.json({challenge, rp:{name:"모아금고",id:webauthnRpId(req)}, user:{id:b64url(Buffer.from(String(user.id))),name:user.username,displayName:user.nickname}, pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}], timeout:60000, attestation:"none", authenticatorSelection:{authenticatorAttachment:"platform",residentKey:"preferred",userVerification:"required"}});
+});
+app.post("/api/passkeys/register/verify", requireAuth, (req,res) => {
+  try {
+    const {credentialId,clientDataJSON,authenticatorData,publicKey} = req.body||{};
+    const challenge=req.session.passkeyChallenge;
+    if(!challenge||!credentialId||!clientDataJSON||!authenticatorData||!publicKey) return res.status(400).json({error:"인증 등록 정보가 부족합니다."});
+    if(!validClientData(clientDataJSON,"webauthn.create",challenge,webauthnOrigin(req))) return res.status(400).json({error:"인증 출처 또는 요청값이 일치하지 않습니다."});
+    const auth=fromB64url(authenticatorData), rpHash=crypto.createHash("sha256").update(webauthnRpId(req)).digest();
+    if(auth.length<37||!auth.subarray(0,32).equals(rpHash)||(auth[32]&0x05)!==0x05) return res.status(400).json({error:"기기 생체인증 확인에 실패했습니다."});
+    const der=fromB64url(publicKey);
+    const key=crypto.createPublicKey({key:der,format:"der",type:"spki"});
+    if(!["id-ecPublicKey","rsaEncryption"].includes(key.asymmetricKeyType)) return res.status(400).json({error:"지원하지 않는 인증 키입니다."});
+    const count=auth.readUInt32BE(33);
+    db.prepare("INSERT INTO private_passkeys(user_id,credential_id,public_key,sign_count) VALUES (?,?,?,?)").run(req.session.user.id,credentialId,der.toString("base64"),count);
+    delete req.session.passkeyChallenge;
+    res.json({ok:true});
+  } catch(e) { res.status(400).json({error:"Face ID 등록에 실패했습니다. 기기에서 패스키를 지원하는지 확인해 주세요."}); }
+});
+app.post("/api/passkeys/auth/options", requireAuth, (req,res) => {
+  const keys=db.prepare("SELECT credential_id FROM private_passkeys WHERE user_id=?").all(req.session.user.id);
+  if(!keys.length) return res.status(404).json({error:"등록된 Face ID가 없습니다."});
+  const challenge=b64url(crypto.randomBytes(32)); req.session.passkeyChallenge=challenge;
+  res.json({challenge,rpId:webauthnRpId(req),timeout:60000,userVerification:"required",allowCredentials:keys.map(k=>({type:"public-key",id:k.credential_id,transports:["internal"]}))});
+});
+app.post("/api/passkeys/auth/verify", requireAuth, (req,res) => {
+  try {
+    const {credentialId,clientDataJSON,authenticatorData,signature}=req.body||{};
+    const challenge=req.session.passkeyChallenge;
+    if(!challenge||!credentialId||!clientDataJSON||!authenticatorData||!signature) return res.status(400).json({error:"인증 정보가 부족합니다."});
+    if(!validClientData(clientDataJSON,"webauthn.get",challenge,webauthnOrigin(req))) return res.status(400).json({error:"인증 출처 또는 요청값이 일치하지 않습니다."});
+    const row=db.prepare("SELECT * FROM private_passkeys WHERE user_id=? AND credential_id=?").get(req.session.user.id,credentialId);
+    if(!row) return res.status(403).json({error:"등록된 기기가 아닙니다."});
+    const auth=fromB64url(authenticatorData), rpHash=crypto.createHash("sha256").update(webauthnRpId(req)).digest();
+    if(auth.length<37||!auth.subarray(0,32).equals(rpHash)||(auth[32]&0x05)!==0x05) return res.status(403).json({error:"Face ID 본인 확인에 실패했습니다."});
+    const count=auth.readUInt32BE(33);
+    if(row.sign_count&&count&&count<=row.sign_count) return res.status(403).json({error:"인증 기기 카운터가 올바르지 않습니다."});
+    const clientHash=crypto.createHash("sha256").update(fromB64url(clientDataJSON)).digest();
+    const signed=Buffer.concat([auth,clientHash]);
+    const key=crypto.createPublicKey({key:Buffer.from(row.public_key,"base64"),format:"der",type:"spki"});
+    if(!crypto.verify("sha256",signed,key,fromB64url(signature))) return res.status(403).json({error:"Face ID 서명 검증에 실패했습니다."});
+    db.prepare("UPDATE private_passkeys SET sign_count=? WHERE id=?").run(count,row.id);
+    delete req.session.passkeyChallenge;
+    res.json({ok:true,verified:true});
+  } catch(e) { res.status(400).json({error:"Face ID 확인 중 오류가 발생했습니다."}); }
+});
+app.get("/api/passkeys/status", requireAuth, (req,res) => {
+  const row=db.prepare("SELECT created_at FROM private_passkeys WHERE user_id=? ORDER BY id DESC LIMIT 1").get(req.session.user.id);
+  res.json({enabled:!!row,createdAt:row?.created_at||null});
+});
+app.delete("/api/passkeys", requireAuth, (req,res) => {
+  db.prepare("DELETE FROM private_passkeys WHERE user_id=?").run(req.session.user.id);
+  res.json({ok:true});
+});
 
 app.get("/api/health", (req,res) => res.json({ok:true, service:"moa-market"}));
 app.get("/api/vault", requireAuth, (req,res) => {
