@@ -66,6 +66,33 @@ CREATE TABLE IF NOT EXISTS messages (
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS idx_messages_conversation ON messages(conversation_id,id);
+
+CREATE TABLE IF NOT EXISTS moa_wallets (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  balance INTEGER NOT NULL DEFAULT 10000 CHECK(balance >= 0)
+);
+CREATE TABLE IF NOT EXISTS moa_bet_matches (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  league TEXT NOT NULL,
+  home_team TEXT NOT NULL,
+  away_team TEXT NOT NULL,
+  home_odds REAL NOT NULL,
+  draw_odds REAL NOT NULL,
+  away_odds REAL NOT NULL,
+  status TEXT NOT NULL DEFAULT 'open'
+);
+CREATE TABLE IF NOT EXISTS moa_bets (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  match_id INTEGER NOT NULL REFERENCES moa_bet_matches(id),
+  selection TEXT NOT NULL,
+  stake INTEGER NOT NULL,
+  odds REAL NOT NULL,
+  potential_payout INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT '대기',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS schema_migrations (name TEXT PRIMARY KEY);
 `);
 // 요청에 따라 기존 샘플/판매 게시글을 최초 한 번만 비웁니다. 회원 계정은 유지합니다.
@@ -97,6 +124,47 @@ const cleanUser = u => ({ id: u.id, email: u.email, nickname: u.nickname });
 const requireAuth = (req,res,next) => req.session.user ? next() : res.status(401).json({error:"로그인이 필요합니다."});
 
 app.get("/api/health", (req,res) => res.json({ok:true, service:"moa-market"}));
+
+function ensureMoaWallet(userId) {
+  db.prepare("INSERT OR IGNORE INTO moa_wallets(user_id,balance) VALUES (?,10000)").run(userId);
+}
+const demoMatches = [
+  ["가상 프리미어 리그","서울 블루윙즈","부산 웨이브",1.85,3.20,2.65],
+  ["가상 챔피언스 컵","인천 유나이티드","대전 스타즈",2.10,3.10,2.25],
+  ["가상 농구 리그","서울 호크스","부산 타이탄즈",1.75,0,2.05],
+  ["가상 아이스하키 리그","인천 프로스트","수원 블레이즈",2.00,0,1.95]
+];
+for (const m of demoMatches) {
+  if (!db.prepare("SELECT 1 FROM moa_bet_matches WHERE league=? AND home_team=? AND away_team=?").get(m[0],m[1],m[2])) {
+    db.prepare("INSERT INTO moa_bet_matches(league,home_team,away_team,home_odds,draw_odds,away_odds) VALUES (?,?,?,?,?,?)").run(...m);
+  }
+}
+app.get("/api/moa-bet", requireAuth, (req,res) => {
+  ensureMoaWallet(req.session.user.id);
+  const wallet=db.prepare("SELECT balance FROM moa_wallets WHERE user_id=?").get(req.session.user.id);
+  const matches=db.prepare("SELECT * FROM moa_bet_matches WHERE status='open' ORDER BY id").all();
+  const bets=db.prepare("SELECT b.id,b.selection,b.stake,b.odds,b.potential_payout,b.status,b.created_at,m.home_team,m.away_team,m.league FROM moa_bets b JOIN moa_bet_matches m ON m.id=b.match_id WHERE b.user_id=? ORDER BY b.id DESC LIMIT 30").all(req.session.user.id);
+  res.json({balance:wallet.balance,matches,bets});
+});
+app.post("/api/moa-bet", requireAuth, (req,res) => {
+  const matchId=Number((req.body||{}).matchId), stake=Number((req.body||{}).stake), selection=String((req.body||{}).selection||"");
+  if (!Number.isSafeInteger(stake) || stake<100 || stake>10000) return res.status(400).json({error:"베팅 포인트는 100~10,000P로 입력해 주세요."});
+  if (!["home","draw","away"].includes(selection)) return res.status(400).json({error:"선택한 결과가 올바르지 않습니다."});
+  const match=db.prepare("SELECT * FROM moa_bet_matches WHERE id=? AND status='open'").get(matchId);
+  if (!match) return res.status(404).json({error:"현재 참여할 수 없는 경기입니다."});
+  if (selection==="draw" && match.draw_odds<=0) return res.status(400).json({error:"이 경기에서는 무승부를 선택할 수 없습니다."});
+  ensureMoaWallet(req.session.user.id);
+  const wallet=db.prepare("SELECT balance FROM moa_wallets WHERE user_id=?").get(req.session.user.id);
+  if (wallet.balance<stake) return res.status(400).json({error:"보유 포인트가 부족합니다."});
+  const odds=selection==="home"?match.home_odds:selection==="draw"?match.draw_odds:match.away_odds;
+  const payout=Math.floor(stake*odds);
+  db.transaction(()=>{
+    db.prepare("UPDATE moa_wallets SET balance=balance-? WHERE user_id=?").run(stake,req.session.user.id);
+    db.prepare("INSERT INTO moa_bets(user_id,match_id,selection,stake,odds,potential_payout) VALUES (?,?,?,?,?,?)").run(req.session.user.id,matchId,selection,stake,odds,payout);
+  })();
+  res.status(201).json({ok:true,balance:wallet.balance-stake,potentialPayout:payout});
+});
+
 app.get("/api/me", (req,res) => res.json({user:req.session.user || null}));
 
 app.post("/api/register", async (req,res) => {
