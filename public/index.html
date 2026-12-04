@@ -131,12 +131,73 @@ body{background:#faf9f6;color:#242424;letter-spacing:-.025em}
  .sectionhead h2{font-size:20px}
 }
 
+/* MOA 2.0 — signature indigo + lilac neighborhood marketplace */
+:root{--bg:#f7f7fc;--ink:#202238;--muted:#85879a;--line:#e9e9f2;--green:#6257e8;--green2:#efedff;--shadow:0 8px 26px #29245c0c}
+body{background:var(--bg);color:var(--ink)}
+.nav{border-bottom:1px solid #e9e8f2;background:#ffffffd9;backdrop-filter:blur(16px)}
+.brand{font-size:25px;letter-spacing:-.08em;color:#24243c}
+.brand span{color:#7165ee}
+.navlinks a:hover{color:#6257e8}
+.btn{background:#6257e8;border-radius:12px}
+.btn:hover{background:#5146d2}
+.btn.ghost{background:#f0efff;color:#5148c8}
+.btn.ghost:hover{background:#e6e3ff}
+.hero{background:linear-gradient(118deg,#272449 0%,#403b80 60%,#6257e8 100%);color:#fff;border-radius:25px;min-height:255px;padding:38px 42px}
+.hero:after{border-color:#ffffff25;box-shadow:0 0 0 38px #ffffff0a,0 0 0 78px #ffffff08}
+.eyebrow{color:#c8c3ff;letter-spacing:.08em}
+.hero h1{font-size:clamp(34px,4.5vw,50px);line-height:1.12}
+.hero p{color:#e1defc}
+.hero-art{font-size:108px;color:#d9d5ff;filter:none}
+.searchbar input{border-radius:12px;border:1px solid #ffffff40;background:#ffffff;color:#22243a}
+.searchbar .btn{background:#fff;color:#5148c8;border-radius:12px}
+.townbar{background:#fff;border:1px solid #ecebf5;border-radius:15px;box-shadow:0 4px 16px #28245b08}
+.townbar strong,.townbar button{color:#6257e8}
+.sectionhead h2{color:#24243c}
+.chip{border-radius:999px;background:#fff;border-color:#e9e8f2}
+.chip.active{background:#262442;border-color:#262442}
+.product{border:1px solid #eeedf5;border-radius:17px;box-shadow:0 5px 18px #28245b08}
+.product:hover{box-shadow:0 13px 28px #28245b14;transform:translateY(-3px)}
+.photo{background:linear-gradient(145deg,#f0effb,#e9e7f8)!important}
+.product:nth-child(3n+2) .photo,.product:nth-child(3n) .photo{background:linear-gradient(145deg,#f2f0fa,#e9e7f8)!important}
+.heart.on{color:#6257e8}
+.price{color:#29264d}
+.empty{border:1px dashed #dcd9f3;background:#fff;border-radius:17px}
+.dialog{border:1px solid #efedf8;box-shadow:0 24px 70px #24204425}
+.field input:focus,.field select:focus,.field textarea:focus,.searchbar input:focus{border-color:#8d85f2;box-shadow:0 0 0 3px #6257e81a}
+.bubble.mine{background:#eeecff}
+.footer{border-color:#e9e8f2}
+.bottom-nav{display:none}
+@media(max-width:650px){
+ body{padding-bottom:78px}
+ .wrap{padding-left:15px;padding-right:15px}
+ .nav{height:60px}
+ .hero{margin:15px 0 13px;padding:25px 20px;min-height:225px;border-radius:20px}
+ .hero h1{font-size:35px}
+ .hero-art{font-size:61px;opacity:.85}
+ .hero:after{right:-175px;top:-45px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .photo{height:142px}
+ .pbody{padding:11px}
+ .bottom-nav{position:fixed;z-index:8;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid #e9e8f2}
+ .bottom-nav button{border:0;background:transparent;color:#85859a;font-size:10px;font-weight:650;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 0}
+ .bottom-nav button .nav-icon{font-size:20px;line-height:1.1}
+ .bottom-nav button.active{color:#6257e8}
+ .bottom-nav button.sell-tab .nav-icon{background:#6257e8;color:white;width:36px;height:30px;border-radius:11px;display:grid;place-items:center;font-size:20px}
+ .footer{margin-bottom:15px}
+}
 </style></head><body>
 <header class="wrap nav"><div class="brand">moa<span>.</span></div><nav class="navlinks"><a href="#home">동네상품</a><a href="#products">중고거래</a><a href="#favorites" id="favNav">관심목록</a><a href="#" id="messagesNav">채팅</a></nav><div class="navright"><span id="userLabel" class="userlabel"></span><button id="loginBtn" class="btn">로그인</button><button id="logoutBtn" class="btn ghost hidden">로그아웃</button><button id="chatBtn" class="btn ghost">채팅</button><button id="sellBtn" class="btn ghost">+ 글쓰기</button></div></header>
 <main class="wrap" id="home"><section class="hero"><div><div class="eyebrow">A BETTER WAY TO REUSE</div><h1>가까운 취향,<br>새로운 발견.</h1><p>내 주변의 좋은 물건을 발견하고<br>필요한 사람에게 자연스럽게 이어주세요.</p><div class="searchbar"><input id="searchInput" placeholder="어떤 물건을 찾으세요?"><button class="btn" id="searchBtn">검색</button></div></div><div class="hero-art">✳</div></section>
 <div class="townbar"><span>📍 내 동네</span><strong id="townName">동네 미설정</strong><button id="townEdit">동네 설정</button></div>
 <section id="products"><div class="sectionhead"><div><h2 id="listTitle">우리 동네 중고거래</h2><p>이웃들이 올린 상품을 구경해 보세요</p></div><button class="btn ghost" id="resetBtn">전체 보기</button></div><div class="tabs" id="filters"><button class="chip active" data-category="전체">전체</button><button class="chip" data-category="디지털">디지털</button><button class="chip" data-category="패션">패션</button><button class="chip" data-category="라이프">생활/가구</button><button class="chip" data-category="취미">취미/게임</button></div><div class="grid" id="productGrid"><div class="empty">상품을 불러오는 중…</div></div></section>
 <footer class="footer"><span>© 2026 moa. 가까운 곳에서 시작되는 새로운 순환.</span><span>직거래 전 상품 상태와 거래 장소를 확인하세요.</span></footer></main>
+<nav class="bottom-nav" aria-label="주요 메뉴">
+<button id="bottomHome" class="active"><span class="nav-icon">⌂</span><span>홈</span></button>
+<button id="bottomFav"><span class="nav-icon">♡</span><span>관심</span></button>
+<button id="bottomSell" class="sell-tab"><span class="nav-icon">＋</span><span>판매하기</span></button>
+<button id="bottomChat"><span class="nav-icon">▢</span><span>채팅</span></button>
+<button id="bottomMy"><span class="nav-icon">●</span><span>내 정보</span></button>
+</nav>
 <div class="modal" id="authModal"><div class="dialog"><h2 id="authTitle">로그인</h2><p id="authDesc">moa에서 새로운 거래를 시작해 보세요.</p><form id="authForm"><div id="nicknameWrap" class="field hidden"><span>닉네임</span><input id="nickname" minlength="2" maxlength="20"></div><label class="field"><span>이메일</span><input id="email" type="email" required></label><label class="field"><span>비밀번호 (8자 이상)</span><input id="password" type="password" minlength="8" required></label><div class="actions"><button type="button" class="btn ghost" id="closeAuth">닫기</button><button class="btn" id="authSubmit">로그인</button></div></form><button class="linkbtn" id="toggleAuth">처음이신가요? 회원가입</button><div class="status" id="authStatus"></div></div></div>
 <div class="modal" id="sellModal"><div class="dialog"><h2>내 물건 판매하기</h2><p>이웃에게 판매할 상품 정보를 입력해 주세요.</p><form id="sellForm"><label class="field"><span>상품명</span><input id="pName" required minlength="2" maxlength="60"></label><label class="field"><span>가격 (원)</span><input id="pPrice" type="number" min="0" required></label><label class="field"><span>카테고리</span><select id="pCategory"><option value="디지털">디지털</option><option value="패션">패션</option><option value="라이프">생활/가구</option><option value="취미">취미/게임</option></select></label><label class="field"><span>상품 설명</span><textarea id="pDescription" maxlength="1000"></textarea></label><label class="field"><span>상품 사진 (JPG/PNG/WEBP, 4MB 이하)</span><input id="pImage" type="file" accept="image/jpeg,image/png,image/webp"><img id="pImagePreview" class="photo-preview hidden" alt="상품 사진 미리보기"></label><label class="field"><span>거래 동네</span><input id="pLocation" maxlength="50" placeholder="예: 서울 마포구"></label><div class="actions"><button type="button" class="btn ghost" id="closeSell">취소</button><button class="btn">등록하기</button></div></form><div class="status" id="sellStatus"></div></div></div>
 <div class="modal" id="townModal"><div class="dialog"><h2>내 동네 설정</h2><p>위치 권한을 허용하면 현재 동네를 자동으로 찾을 수 있어요.</p><form id="townForm"><label class="field"><span>동네 이름</span><input id="townInput" required minlength="2" maxlength="30" placeholder="예: 서울 마포구 연남동"></label><div class="actions"><button type="button" class="btn ghost" id="detectTown">현재 위치로 찾기</button><button type="button" class="btn ghost" id="closeTown">취소</button><button class="btn">저장</button></div></form><div class="status" id="townStatus"></div></div></div>
@@ -156,6 +217,11 @@ async function favorite(id){if(!user){openAuth();$("authStatus").textContent="�
 async function deleteProduct(id){if(!confirm("상품을 삭제할까요?"))return;try{await api("/api/products/"+id,{method:"DELETE"});await loadProducts()}catch(e){alert(e.message)}}
 function openAuth(){signup=false;setAuth();$("authModal").classList.add("show")}
 function setAuth(){$("authTitle").textContent=signup?"회원가입":"로그인";$("authDesc").textContent=signup?"이웃과 거래할 계정을 만들어 보세요.":"모아마켓에서 이웃과 거래해 보세요.";$("nicknameWrap").classList.toggle("hidden",!signup);$("nickname").required=signup;$("authSubmit").textContent=signup?"가입하기":"로그인";$("toggleAuth").textContent=signup?"이미 계정이 있나요? 로그인":"처음이신가요? 회원가입";$("authStatus").textContent=""}
+$("bottomHome").onclick=()=>{showFavorites=false;category="전체";keyword="";$("searchInput").value="";loadProducts();window.scrollTo({top:0,behavior:"smooth"});document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.id==="bottomHome"))};
+$("bottomFav").onclick=()=>{$("favNav").click();document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.id==="bottomFav"))};
+$("bottomSell").onclick=()=>$("sellBtn").click();
+$("bottomChat").onclick=()=>$("chatBtn").click();
+$("bottomMy").onclick=()=>{if(!user){openAuth();return}$("townEdit").click()};
 $("loginBtn").onclick=openAuth;$("closeAuth").onclick=()=>$("authModal").classList.remove("show");$("toggleAuth").onclick=()=>{signup=!signup;setAuth()};
 $("authForm").onsubmit=async e=>{e.preventDefault();try{const body={email:$("email").value,password:$("password").value};if(signup)body.nickname=$("nickname").value;await api(signup?"/api/register":"/api/login",{method:"POST",body:JSON.stringify(body)});$("authModal").classList.remove("show");e.target.reset();await refreshUser();await loadProducts()}catch(err){$("authStatus").textContent=err.message}};
 $("logoutBtn").onclick=async()=>{try{await api("/api/logout",{method:"POST"})}finally{await refreshUser();await loadProducts()}};
