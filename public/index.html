@@ -71,6 +71,66 @@ body{background:var(--bg);color:var(--ink);letter-spacing:-.035em}
  .sectionhead h2{font-size:22px}
  .townbar{margin:15px 0 24px}
 }
+
+/* Neighborhood marketplace refresh */
+:root{--bg:#faf9f6;--ink:#242424;--muted:#88857f;--line:#eeeae4;--green:#f07835;--green2:#fff0e6;--shadow:0 3px 14px #2820150b}
+body{background:#faf9f6;color:#242424;letter-spacing:-.025em}
+.wrap{max-width:1120px;padding-left:24px;padding-right:24px}
+.nav{height:70px;border-bottom:1px solid #eeeae4;background:#faf9f6}
+.brand{font-size:25px;color:#252525;letter-spacing:-.08em}
+.brand span{color:#f07835}
+.navlinks{color:#555;font-weight:650;gap:25px}
+.navlinks a:hover{color:#e96b27}
+.btn{background:#f07835;border-radius:10px;padding:10px 16px}
+.btn:hover{background:#df6425}
+.btn.ghost{background:#f0eee9;color:#3d3b37}
+.btn.ghost:hover{background:#e8e4dc}
+.hero{margin:24px 0 18px;padding:30px 34px;min-height:205px;border-radius:18px;background:#fff0e6;color:#242424}
+.hero:after{border-color:#f0783522;box-shadow:0 0 0 38px #f0783508,0 0 0 78px #f0783505}
+.eyebrow{color:#df6b2b;letter-spacing:0}
+.hero h1{font-size:clamp(30px,4vw,43px);line-height:1.15;margin:9px 0}
+.hero p{color:#6f655e;font-size:14px;margin-bottom:17px}
+.hero-art{filter:none;color:#f07835;opacity:.9;font-size:100px}
+.searchbar input{background:#fff;color:#242424;border:1px solid #eadfd5;border-radius:10px}
+.searchbar input::placeholder{color:#999}
+.searchbar .btn{background:#f07835;color:white}
+.townbar{background:#fff;border:1px solid #eeeae4;border-radius:12px;margin:16px 0 26px}
+.townbar strong,.townbar button{color:#e96b27}
+.sectionhead{margin:28px 0 15px}
+.sectionhead h2{font-size:23px;letter-spacing:-.05em}
+.chip{background:#fff;border-color:#e9e5de;border-radius:9px;color:#555;padding:8px 13px}
+.chip.active{background:#242424;color:#fff;border-color:#242424}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.product{border:1px solid #efede8;border-radius:13px;box-shadow:none;background:#fff}
+.product:hover{transform:translateY(-2px);box-shadow:0 8px 22px #211a100d}
+.photo{height:185px;background:#f2f0eb!important}
+.product:nth-child(3n+2) .photo,.product:nth-child(3n) .photo{background:#f2f0eb!important}
+.heart{box-shadow:0 2px 8px #00000010}
+.heart.on{color:#f07835}
+.pbody{padding:12px 13px 14px}
+.pname{font-size:14px;font-weight:650;min-height:21px}
+.price{font-size:17px;margin-top:5px}
+.meta{font-size:11px;color:#96918a}
+.empty{border:1px solid #eeeae4;border-radius:14px}
+.footer{border-color:#eeeae4}
+.dialog{border-radius:18px}
+.field input,.field select,.field textarea{border-radius:10px}
+.bubble.mine{background:#fff0e6}
+@media(max-width:650px){
+ .wrap{padding-left:15px;padding-right:15px}
+ .nav{height:60px}
+ .navright{gap:5px}
+ .navright .btn{padding:9px 11px;font-size:12px}
+ .hero{margin:15px 0 13px;padding:24px 19px;min-height:215px;border-radius:15px}
+ .hero h1{font-size:34px}
+ .hero-art{font-size:58px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .photo{height:140px}
+ .pbody{padding:10px}
+ .townbar{padding:11px 12px}
+ .sectionhead h2{font-size:20px}
+}
+
 </style></head><body>
 <header class="wrap nav"><div class="brand">moa<span>.</span></div><nav class="navlinks"><a href="#home">동네상품</a><a href="#products">중고거래</a><a href="#favorites" id="favNav">관심목록</a><a href="#" id="messagesNav">채팅</a></nav><div class="navright"><span id="userLabel" class="userlabel"></span><button id="loginBtn" class="btn">로그인</button><button id="logoutBtn" class="btn ghost hidden">로그아웃</button><button id="chatBtn" class="btn ghost">채팅</button><button id="sellBtn" class="btn ghost">+ 글쓰기</button></div></header>
 <main class="wrap" id="home"><section class="hero"><div><div class="eyebrow">A BETTER WAY TO REUSE</div><h1>가까운 취향,<br>새로운 발견.</h1><p>내 주변의 좋은 물건을 발견하고<br>필요한 사람에게 자연스럽게 이어주세요.</p><div class="searchbar"><input id="searchInput" placeholder="어떤 물건을 찾으세요?"><button class="btn" id="searchBtn">검색</button></div></div><div class="hero-art">✳</div></section>
