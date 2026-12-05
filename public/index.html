@@ -14,6 +14,9 @@
 #toolBody .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
 #toolBody .field{width:100%;min-width:0}
 #toolBody .field input,#toolBody .field select{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#toolBody .time-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;min-width:0}
+#toolBody .time-grid>*{min-width:0;width:100%}
+#toolBody input[type="time"]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:12px 8px;font-size:16px;min-height:48px}
 #toolBody input[type="date"]{-webkit-appearance:none;appearance:none;padding:12px 7px;font-size:16px}
 #toolBody .actions{display:flex;flex-wrap:wrap;max-width:100%}
 #toolBody .actions .btn{max-width:100%;white-space:normal}
@@ -23,7 +26,7 @@
   #toolView .workhead{display:flex;flex-wrap:wrap;gap:8px}
   #toolView .workhead h2{font-size:19px;min-width:0;overflow-wrap:anywhere}
   #toolView .workhead .tag{margin-left:auto}
-  #toolBody .formgrid{grid-template-columns:minmax(0,1fr);gap:12px}
+  #toolBody .formgrid,#toolBody .time-grid{grid-template-columns:minmax(0,1fr);gap:12px}
   #toolBody .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
   #toolBody .actions .btn{width:100%}
 }
@@ -77,7 +80,7 @@ if(id==='interest')h='<div class="formgrid">'+field('원금 또는 월 납입액
 if(id==='discount')h='<div class="formgrid">'+field('원래 가격 (원)','price','number','50000','min="0"')+field('할인율 (%)','discountRate','number','20','min="0" max="100" step="0.1"')+'</div><div class="actions"><button class="btn" onclick="calcDiscount()">할인 가격 계산</button></div><div class="output" id="output">할인 후 가격을 계산합니다.</div>';
 if(id==='vat')h='<div class="formgrid">'+field('금액 (원)','vatAmount','number','110000','min="0"')+selectField('입력 금액 종류','vatMode',[['inclusive','부가세 포함 금액'],['exclusive','부가세 별도 금액']])+'</div><div class="actions"><button class="btn" onclick="calcVat()">부가세 계산</button></div><div class="output" id="output">부가세율 10% 기준입니다.</div>';
 if(id==='unit')h='<div class="formgrid">'+selectField('변환 종류','unitType',[['length','길이'],['weight','무게'],['temp','온도'],['area','넓이'],['volume','부피']])+field('변환할 값','unitValue','number','1')+selectField('변환 전 단위','unitFrom',[])+selectField('변환 후 단위','unitTo',[])+'</div><div class="actions"><button class="btn" onclick="convertUnit()">단위 변환</button></div><div class="output" id="output">단위를 선택해 주세요.</div>';
-if(id==='time')h='<div class="formgrid">'+field('시작 시간','timeA','time','09:00')+field('종료 시간','timeB','time','18:00')+'</div><div class="actions"><button class="btn" onclick="calcTime()">시간 차이 계산</button></div><div class="output" id="output">종료 시간이 더 이르면 다음 날로 계산합니다.</div>';
+if(id==='time')h='<div class="time-grid">'+field('시작 시간','timeA','time','09:00')+field('종료 시간','timeB','time','18:00')+'</div><div class="actions"><button class="btn" onclick="calcTime()">시간 차이 계산</button></div><div class="output" id="output">종료 시간이 더 이르면 다음 날로 계산합니다.</div>';
 $('toolBody').innerHTML=h;
 if(id==='unit')updateUnits();
 if(id==='lunar')$('direction').addEventListener('change',()=>{$('leapWrap').hidden=$('direction').value!=='lunar'});
