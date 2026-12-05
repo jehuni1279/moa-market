@@ -87,8 +87,8 @@ if(id==='vat')h='<div class="formgrid">'+field('금액 (원)','vatAmount','numbe
 if(id==='unit')h='<div class="formgrid">'+selectField('변환 종류','unitType',[['length','길이'],['weight','무게'],['temp','온도'],['area','넓이'],['volume','부피']])+field('변환할 값','unitValue','number','1')+selectField('변환 전 단위','unitFrom',[])+selectField('변환 후 단위','unitTo',[])+'</div><div class="actions"><button class="btn" onclick="convertUnit()">단위 변환</button></div><div class="output" id="output">단위를 선택해 주세요.</div>';
 if(id==='time')h='<div class="time-grid">'+field('시작 시간','timeA','time','09:00')+field('종료 시간','timeB','time','18:00')+'</div><div class="actions"><button class="btn" onclick="calcTime()">시간 차이 계산</button></div><div class="output" id="output">종료 시간이 더 이르면 다음 날로 계산합니다.</div>';
 $('toolBody').innerHTML=h;
-const utility=document.createElement('div');utility.className='actions';utility.style.marginTop='14px';utility.innerHTML='<button type="button" class="btn secondary" onclick="resetCurrentTool()">↻ 초기화</button><button type="button" class="btn secondary" onclick="shareLink()">🔗 링크 공유하기</button>';$('toolBody').appendChild(utility);
-if(id==='percent')$('percentMode').addEventListener('change',updatePercentLabels);\nif(id==='unit')updateUnits();
+if(id==='percent')$('percentMode').addEventListener('change',updatePercentLabels);
+if(id==='unit')updateUnits();
 if(id==='lunar')$('direction').addEventListener('change',()=>{$('leapWrap').hidden=$('direction').value!=='lunar'});
 }
 function parseDate(id){const v=$(id).value;if(!v)throw Error('날짜를 선택해 주세요.');const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m)throw Error('날짜 형식을 확인해 주세요.');const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));if(d.getUTCFullYear()!=+m[1]||d.getUTCMonth()!=+m[2]-1||d.getUTCDate()!=+m[3])throw Error('존재하지 않는 날짜입니다.');return d}
