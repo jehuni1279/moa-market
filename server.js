@@ -231,6 +231,83 @@ app.delete("/api/passkeys", requireAuth, (req,res) => {
   res.json({ok:true});
 });
 
+
+function ensureCasinoWallet(userId) {
+  db.prepare("INSERT OR IGNORE INTO casino_wallets(user_id,balance) VALUES (?,10000)").run(userId);
+}
+db.exec(`
+CREATE TABLE IF NOT EXISTS casino_wallets (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  balance INTEGER NOT NULL DEFAULT 10000 CHECK(balance >= 0),
+  last_daily TEXT
+);
+CREATE TABLE IF NOT EXISTS casino_history (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  game TEXT NOT NULL,
+  stake INTEGER NOT NULL,
+  payout INTEGER NOT NULL,
+  result TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_casino_history_user ON casino_history(user_id,id);
+`);
+app.get("/api/casino/state", requireAuth, (req,res) => {
+  ensureCasinoWallet(req.session.user.id);
+  const wallet=db.prepare("SELECT balance,last_daily FROM casino_wallets WHERE user_id=?").get(req.session.user.id);
+  const history=db.prepare("SELECT game,stake,payout,result,created_at FROM casino_history WHERE user_id=? ORDER BY id DESC LIMIT 12").all(req.session.user.id);
+  res.json({balance:wallet.balance,dailyAvailable:wallet.last_daily!==new Date().toISOString().slice(0,10),history});
+});
+app.post("/api/casino/daily", requireAuth, (req,res) => {
+  const id=req.session.user.id, today=new Date().toISOString().slice(0,10);
+  ensureCasinoWallet(id);
+  const wallet=db.prepare("SELECT balance,last_daily FROM casino_wallets WHERE user_id=?").get(id);
+  if(wallet.last_daily===today) return res.status(409).json({error:"오늘 무료 칩을 이미 받았어요.",balance:wallet.balance});
+  db.prepare("UPDATE casino_wallets SET balance=balance+1000,last_daily=? WHERE user_id=?").run(today,id);
+  const balance=db.prepare("SELECT balance FROM casino_wallets WHERE user_id=?").get(id).balance;
+  db.prepare("INSERT INTO casino_history(user_id,game,stake,payout,result) VALUES (?,?,?,?,?)").run(id,"보너스",0,1000,"무료 칩 1,000개 지급");
+  res.json({ok:true,balance});
+});
+const casinoCard=()=>crypto.randomInt(1,14);
+const casinoCardValue=n=>n>10?10:n===1?11:n;
+app.post("/api/casino/play", requireAuth, (req,res) => {
+  const id=req.session.user.id, body=req.body||{}, game=String(body.game||""), stake=Number(body.stake), choice=String(body.choice||"");
+  if(!["slots","roulette","blackjack","baccarat"].includes(game)) return res.status(400).json({error:"게임을 선택해 주세요."});
+  if(!Number.isSafeInteger(stake)||stake<10||stake>5000) return res.status(400).json({error:"한 번에 10~5,000칩만 사용할 수 있어요."});
+  if(game==="roulette"&&!["red","black","green"].includes(choice)) return res.status(400).json({error:"룰렛 색상을 선택해 주세요."});
+  if(game==="baccarat"&&!["player","banker","tie"].includes(choice)) return res.status(400).json({error:"플레이어·뱅커·타이를 선택해 주세요."});
+  ensureCasinoWallet(id);
+  const wallet=db.prepare("SELECT balance FROM casino_wallets WHERE user_id=?").get(id);
+  if(wallet.balance<stake) return res.status(400).json({error:"보유 칩이 부족해요."});
+  let payout=0, result="", detail={};
+  if(game==="slots"){
+    const symbols=["🍒","🍋","🔔","⭐","💎","7️⃣"], reels=Array.from({length:3},()=>symbols[crypto.randomInt(symbols.length)]);
+    const mult=reels.every(x=>x===reels[0])?(reels[0]==="7️⃣"?10:reels[0]==="💎"?7:5):new Set(reels).size===2?2:0;
+    payout=stake*mult; result=mult?"슬롯 당첨":"슬롯 아쉽네요"; detail={reels,mult};
+  } else if(game==="roulette"){
+    const number=crypto.randomInt(37), color=number===0?"green":number%2?"red":"black", win=color===choice;
+    payout=win?stake*(choice==="green"?14:2):0; result="룰렛 "+number+" · "+color+(win?" 당첨":" 낙첨"); detail={number,color,choice,win};
+  } else if(game==="baccarat"){
+    const player=crypto.randomInt(10), banker=crypto.randomInt(10), winner=player===banker?"tie":player>banker?"player":"banker", win=winner===choice;
+    payout=win?stake*(choice==="tie"?8:2):0; result="플레이어 "+player+" : "+banker+" 뱅커 · "+winner+(win?" 적중":" 낙첨"); detail={player,banker,winner,choice,win};
+  } else {
+    const p=[casinoCard(),casinoCard()], d=[casinoCard(),casinoCard()];
+    const total=a=>a.reduce((s,n)=>s+casinoCardValue(n),0);
+    const score=a=>{let v=total(a),aces=a.filter(n=>n===1).length;while(v>21&&aces-->0)v-=10;return v;};
+    while(score(d)<17)d.push(casinoCard());
+    const ps=score(p), ds=score(d), win=ps<=21&&(ds>21||ps>ds), tie=ps===ds;
+    payout=win?stake*2:tie?stake:0;
+    result=ps>21?"플레이어 버스트":ds>21||ps>ds?"블랙잭 승리":tie?"무승부":"딜러 승리";
+    detail={playerCards:p,dealerCards:d,playerScore:ps,dealerScore:ds,win,tie};
+  }
+  const newBalance=wallet.balance-stake+payout;
+  db.transaction(()=>{
+    db.prepare("UPDATE casino_wallets SET balance=? WHERE user_id=?").run(newBalance,id);
+    db.prepare("INSERT INTO casino_history(user_id,game,stake,payout,result) VALUES (?,?,?,?,?)").run(id,game,stake,payout,result);
+  })();
+  res.json({ok:true,balance:newBalance,payout,net:payout-stake,result,detail});
+});
+
 app.get("/api/health", (req,res) => res.json({ok:true, service:"moa-market"}));
 app.get("/api/vault", requireAuth, (req,res) => {
   const row=db.prepare("SELECT envelope,updated_at FROM private_vaults WHERE user_id=?").get(req.session.user.id);
