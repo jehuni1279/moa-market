@@ -52,6 +52,7 @@ const userColumns = db.prepare("PRAGMA table_info(users)").all().map(c => c.name
 if (!userColumns.includes("username")) db.exec("ALTER TABLE users ADD COLUMN username TEXT");
 db.exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username ON users(username) WHERE username IS NOT NULL");
 
+db.exec(`
 CREATE TABLE IF NOT EXISTS dm_conversations (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_a INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -68,6 +69,7 @@ CREATE TABLE IF NOT EXISTS dm_messages (
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS idx_dm_messages ON dm_messages(conversation_id,id);
+`);
 
 const productColumns = db.prepare("PRAGMA table_info(products)").all().map(c => c.name);
 if (!productColumns.includes("image_data")) db.exec("ALTER TABLE products ADD COLUMN image_data TEXT");
