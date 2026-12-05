@@ -15,9 +15,7 @@
 #toolBody .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
 #toolBody .field{width:100%;min-width:0}
 #toolBody .field input,#toolBody .field select{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
-#toolBody .time-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;min-width:0;align-items:stretch}
-#toolBody .time-grid .field{display:flex;flex-direction:column;justify-content:center;gap:9px;width:100%;min-width:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fbfcff}
-#toolBody input[type="time"]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:12px 10px;font-size:17px;min-height:54px;border:1px solid #dfe4ee;border-radius:10px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums;touch-action:manipulation}
+#toolBody .time-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;min-width:0}\n#toolBody .time-grid .field{display:flex;flex-direction:column;gap:7px;width:100%;min-width:0;padding:0;border:0;border-radius:0;background:transparent}\n#toolBody input[type="time"]{display:block;width:100%;min-width:0;max-width:100%;height:50px;box-sizing:border-box;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fbfcff;color:var(--ink);-webkit-appearance:auto;appearance:auto}
 #toolBody input[type="date"]{-webkit-appearance:none;appearance:none;padding:12px 7px;font-size:16px}
 #toolBody .actions{display:flex;flex-wrap:wrap;max-width:100%}
 #toolBody .actions .btn{max-width:100%;white-space:normal}
@@ -28,7 +26,7 @@
   #toolView .workhead h2{font-size:19px;min-width:0;overflow-wrap:anywhere}
   #toolView .workhead .tag{margin-left:auto}
   #toolBody .formgrid{grid-template-columns:minmax(0,1fr);gap:12px}
-  #toolBody .time-grid{grid-template-columns:minmax(0,1fr);gap:10px}\n  #toolBody .time-grid .field{padding:13px}
+  #toolBody .time-grid{grid-template-columns:minmax(0,1fr);gap:12px}
   #toolBody .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
   #toolBody .actions .btn{width:100%}
 }
@@ -86,7 +84,7 @@ if(id==='percent')h='<div class="formgrid">'+selectField('계산 종류','percen
 if(id==='discount')h='<div class="formgrid">'+field('원래 가격 (원)','price','number','50000','min="0"')+field('할인율 (%)','discountRate','number','20','min="0" max="100" step="0.1"')+'</div><div class="actions"><button class="btn" onclick="calcDiscount()">할인 가격 계산</button></div><div class="output" id="output">할인 후 가격을 계산합니다.</div>';
 if(id==='vat')h='<div class="formgrid">'+field('금액 (원)','vatAmount','number','110000','min="0"')+selectField('입력 금액 종류','vatMode',[['inclusive','부가세 포함 금액'],['exclusive','부가세 별도 금액']])+'</div><div class="actions"><button class="btn" onclick="calcVat()">부가세 계산</button></div><div class="output" id="output">부가세율 10% 기준입니다.</div>';
 if(id==='unit')h='<div class="formgrid">'+selectField('변환 종류','unitType',[['length','길이'],['weight','무게'],['temp','온도'],['area','넓이'],['volume','부피']])+field('변환할 값','unitValue','number','1')+selectField('변환 전 단위','unitFrom',[])+selectField('변환 후 단위','unitTo',[])+'</div><div class="actions"><button class="btn" onclick="convertUnit()">단위 변환</button></div><div class="output" id="output">단위를 선택해 주세요.</div>';
-if(id==='time')h='<div class="time-grid">'+field('시작 시간','timeA','time','09:00','aria-label="시작 시간"')+field('종료 시간','timeB','time','18:00','aria-label="종료 시간"')+'</div><p class="hint">24시간제로 입력해 주세요. 종료 시간이 시작 시간보다 빠르면 다음 날까지의 시간으로 계산합니다.</p><div class="actions"><button class="btn" onclick="calcTime()">시간 차이 계산</button></div><div class="output" id="output" aria-live="polite">시작 시간과 종료 시간을 선택한 뒤 계산해 주세요.</div>';
+if(id==='time')h='<div class="time-grid">'+field('시작 시간','timeA','time','09:00')+field('종료 시간','timeB','time','18:00')+'</div><div class="actions"><button class="btn" onclick="calcTime()">시간 차이 계산</button></div><div class="output" id="output" aria-live="polite">시작 시간과 종료 시간을 입력한 뒤 계산하세요.</div><p class="hint">종료 시간이 시작 시간보다 이르면 다음 날까지의 시간으로 계산합니다.</p>';
 $('toolBody').innerHTML=h;
 if(id==='percent')$('percentMode').addEventListener('change',updatePercentLabels);
 if(id==='unit')updateUnits();
