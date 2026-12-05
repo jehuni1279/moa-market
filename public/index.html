@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f6fa">
-<title>모아 계산기 | 생활 계산 도구</title>
+<title>모아칼 | 생활 계산 도구</title>
 <meta name="description" content="달력, 음력·양력 변환, 나이, D-day, 이자, 할인, 부가세, 단위 변환을 한곳에서 간편하게 계산하세요.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <script src="https://cdn.jsdelivr.net/npm/kor-lunar@1.7/dist/kor-lunar.min.js"></script>
@@ -14,9 +14,9 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap topinner"><a class="brand" href="#/" onclick="goHome()">MOA <span>CALC</span></a><span class="topnote">생활에 필요한 계산을 한곳에서</span><span class="topright">무료 생활 계산 도구</span></div></header>
+<header class="top"><div class="wrap topinner"><a class="brand" href="#/" onclick="goHome()">MOA <span>CAL</span></a><span class="topnote">생활에 필요한 계산을 한곳에서</span><span class="topright">무료 생활 계산 도구</span></div></header>
 <main class="wrap">
-<section id="homeView"><section class="hero"><div class="eyebrow">EVERYDAY TOOLS</div><h1>필요한 계산을<br>간단하게, 모아 계산기</h1><p>날짜부터 금융, 단위 변환까지<br>필요한 계산 도구를 한곳에서 이용하세요.</p><input id="search" class="search" placeholder="계산기 검색 (예: 음력, 나이, 할인율)" oninput="filterTiles()" aria-label="계산기 검색"></section>
+<section id="homeView"><section class="hero"><div class="eyebrow">EVERYDAY TOOLS</div><h1>필요한 계산을<br>간단하게, 모아칼</h1><p>날짜부터 금융, 단위 변환까지<br>필요한 계산 도구를 한곳에서 이용하세요.</p><input id="search" class="search" placeholder="계산기 검색 (예: 음력, 나이, 할인율)" oninput="filterTiles()" aria-label="계산기 검색"></section>
 <div class="section-title">계산 도구</div><div class="nav" id="nav"><button class="active" data-cat="all" onclick="category('all',this)">전체</button><button data-cat="date" onclick="category('date',this)">날짜·달력</button><button data-cat="money" onclick="category('money',this)">금융</button><button data-cat="life" onclick="category('life',this)">생활</button><button data-cat="unit" onclick="category('unit',this)">단위</button></div>
 <div class="tiles" id="tiles">
 <button class="tile" data-id="basic" data-cat="life" data-key="일반 계산기 사칙연산" onclick="navigate('basic')"><span class="arrow">›</span><span class="ico">🧮</span><b>일반 계산기</b><small>사칙연산 · 괄호 · 퍼센트</small></button>
@@ -39,8 +39,8 @@ function navigate(id){if(!names[id])return;location.hash='/'+id}
 function goHome(){if(location.hash==='#/'||!location.hash){showHome();return}location.hash='/'}
 function route(){const id=decodeURIComponent(location.hash.replace(/^#\/?/,''));if(names[id]){showTool(id)}else showHome()}
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
-function showHome(){$('homeView').hidden=false;$('toolView').hidden=true;document.title='모아 계산기 | 생활 계산 도구';window.scrollTo(0,0)}
-function showTool(id){$('homeView').hidden=true;$('toolView').hidden=false;$('toolTitle').textContent=names[id];document.title=names[id].replace(/^\S+ /,'')+' | 모아 계산기';render(id);window.scrollTo(0,0)}
+function showHome(){$('homeView').hidden=false;$('toolView').hidden=true;document.title='모아칼 | 생활 계산 도구';window.scrollTo(0,0)}
+function showTool(id){$('homeView').hidden=true;$('toolView').hidden=false;$('toolTitle').textContent=names[id];document.title=names[id].replace(/^\S+ /,'')+' | 모아칼';render(id);window.scrollTo(0,0)}
 function category(c,el){activeCat=c;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===el));filterTiles()}
 function filterTiles(){const q=$('search').value.trim().toLowerCase();let count=0;document.querySelectorAll('.tile').forEach(t=>{const show=(activeCat==='all'||t.dataset.cat===activeCat)&&(!q||(t.dataset.key+' '+t.innerText).toLowerCase().includes(q));t.hidden=!show;if(show)count++});let empty=document.querySelector('.empty');if(!count&&!empty){empty=document.createElement('div');empty.className='empty';empty.textContent='검색 결과가 없습니다. 다른 검색어를 입력해 주세요.';$('tiles').append(empty)}else if(empty){empty.hidden=count>0}}
 function field(label,id,type='number',value='',extra=''){return '<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" value="'+value+'" '+extra+'></div>'}
