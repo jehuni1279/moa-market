@@ -43,7 +43,7 @@ button{min-height:44px}.tile .ico{font-size:27px}.tile b{display:block;margin:11
 <header class="top"><div class="wrap topinner"><a class="brand" href="#/" onclick="goHome()">MOA <span>CAL</span></a><span class="topnote">생활에 필요한 계산을 한곳에서</span><span class="topright">무료 생활 계산 도구</span></div></header>
 <main class="wrap">
 <section id="homeView"><section class="hero"><div class="eyebrow">EVERYDAY TOOLS</div><h1>필요한 계산을<br>간단하게, Moa <span class="cal">Cal</span></h1><p>날짜부터 금융, 단위 변환까지<br>필요한 계산 도구를 한곳에서 이용하세요.</p><input id="search" class="search" placeholder="계산기 검색 (예: 음력, 나이, 할인율)" oninput="filterTiles()" aria-label="계산기 검색"></section>
-<div class="section-title">계산 도구</div><div class="nav" id="nav"><button class="active" data-cat="all" >전체</button><button data-cat="date" >날짜·달력</button><button data-cat="money" >금융</button><button data-cat="life" >생활</button><button data-cat="unit" >단위</button></div>
+<div class="actions" style="margin:0 0 14px"><button class="btn secondary" onclick="shareSite()">↗ 모아칼 공유하기</button></div><div class="section-title">계산 도구</div><div class="nav" id="nav"><button class="active" data-cat="all" >전체</button><button data-cat="date" >날짜·달력</button><button data-cat="money" >금융</button><button data-cat="life" >생활</button><button data-cat="unit" >단위</button></div>
 <div class="tiles" id="tiles">
 <button class="tile" data-id="basic" data-cat="life" data-key="일반 계산기 사칙연산" onclick="navigate('basic')"><span class="arrow">›</span><span class="ico">🧮</span><b>일반 계산기</b><small>사칙연산 · 괄호 · 퍼센트</small></button>
 <button class="tile" data-id="date" data-cat="date" data-key="달력 날짜 계산기 날짜 차이 요일" onclick="navigate('date')"><span class="arrow">›</span><span class="ico">📅</span><b>달력 계산기</b><small>날짜 차이 · 요일 · 날짜 더하기</small></button>
@@ -57,7 +57,7 @@ button{min-height:44px}.tile .ico{font-size:27px}.tile b{display:block;margin:11
 <button class="tile" data-id="unit" data-cat="unit" data-key="단위 변환 길이 무게 온도 넓이 부피" onclick="navigate('unit')"><span class="arrow">›</span><span class="ico">📐</span><b>단위 변환기</b><small>길이 · 무게 · 온도 · 넓이 · 부피</small></button>
 <button class="tile" data-id="time" data-cat="life" data-key="시간 계산기 시간 차이" onclick="navigate('time')"><span class="arrow">›</span><span class="ico">⏰</span><b>시간 계산기</b><small>시간 차이 · 다음 날 계산</small></button>
 </div></section>
-<section id="toolView" class="workspace" hidden><div class="workhead"><button class="back" onclick="goHome()">← 전체</button><h2 id="toolTitle"></h2><span class="tag">무료 도구</span></div><div id="toolBody"></div><div class="sharebar"><button class="btn secondary" onclick="resetCurrentTool()">↻ 초기화</button><button class="btn secondary" onclick="shareLink()">🔗 링크 공유하기</button></div></section>
+<section id="toolView" class="workspace" hidden><div class="workhead"><button class="back" onclick="goHome()">← 전체</button><h2 id="toolTitle"></h2><span class="tag">무료 도구</span></div><div id="toolBody"></div><div class="sharebar"><button class="btn secondary" onclick="resetCurrentTool()">↻ 초기화</button></div></section>
 </main><footer class="foot">MOA CAL · 계산 결과는 참고용이며 금융 상품의 실제 조건과 다를 수 있습니다.</footer>
 <script>
 const $=id=>document.getElementById(id);let activeCat='all',expr='0',justCalculated=false;
